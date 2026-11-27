@@ -1,0 +1,51 @@
+{
+  "name": "mural-estudos",
+  "productName": "Mural de Estudos",
+  "version": "1.0.0",
+  "description": "Quadro de post-its para estudar: notas, listas e cartões de pergunta e resposta.",
+  "author": "Samuel Ribeiro",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable",
+    "dist:win-zip": "electron-builder --win zip"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.muralestudos.desktop",
+    "productName": "Mural de Estudos",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "icons/**",
+      "electron/**",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "artifactName": "Mural-de-Estudos-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Mural de Estudos",
+      "artifactName": "Mural-de-Estudos-${version}-instalador.${ext}"
+    },
+    "portable": {
+      "artifactName": "Mural-de-Estudos-${version}-portatil.exe"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Samu3l28/mural-estudos.git"
+  }
+}

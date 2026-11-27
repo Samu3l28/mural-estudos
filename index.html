@@ -8,6 +8,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <meta name="theme-color" content="#2b6b57">
+<meta name="description" content="Quadro de post-its para estudar: notas, listas e cartões de pergunta e resposta. Funciona offline e salva tudo no seu computador.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mural">
 <style>
 /* Layout: uma tela só. Barra superior fina, quadro pontilhado que rola em qualquer direção, gaveta de projetos à esquerda, botões flutuantes nos cantos. */
 :root{
@@ -144,6 +150,7 @@ input.board-title{width:100%;background:var(--surface-2);outline:none}
 .btn.danger{color:var(--danger)}
 .btn.danger.solid{background:var(--danger);border-color:var(--danger);color:#fff}
 .btn.sm{padding:5px 10px;font-size:13px}
+a.btn{text-decoration:none;color:inherit;display:inline-block;white-space:nowrap}
 .drawer-foot{padding:8px 18px 14px;color:var(--muted);font-size:12px;line-height:1.5}
 
 /* editor */
@@ -212,6 +219,7 @@ input.field{width:100%}
     <button class="ibtn only-narrow" id="btnSearch" aria-label="Buscar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </button>
+    <a class="btn sm" id="btnSupport" hidden target="_blank" rel="noopener" title="Apoie o Mural de Estudos">Apoiar ☕</a>
     <button class="btn sm pri" id="btnInstall" hidden title="Instalar como app no computador">Instalar app</button>
     <button class="ibtn" id="btnArrange" aria-label="Organizar post-its" title="Organizar post-its em colunas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/></svg>
@@ -336,7 +344,7 @@ let readOnly = false;
 function setStatus(txt, warn){ const el = $("status"); el.textContent = txt; el.classList.toggle("warn", !!warn); }
 function refreshStatus(){
   if (readOnly) return setStatus("Sem permissão para salvar", true);
-  if (state.mode === "local") return setStatus("Salvo só neste navegador");
+  if (state.mode === "local") return setStatus(location.protocol === "file:" ? "Salvo neste computador" : "Salvo só neste navegador");
   if (state.mode === "loading") return;
   setStatus(dirty.size || inflight.size ? "Salvando…" : "Salvo");
 }
@@ -948,6 +956,32 @@ $("importFile").onchange = async e => {
   } catch { toast("Esse arquivo não é um backup do Mural de Estudos."); }
 };
 
+/* ---------- app instalável (PWA) e apoio ---------- */
+// Coloque aqui o link da sua página de apoio (Ko-fi, Livepix, itch.io...). Vazio = botão escondido.
+const SUPPORT_URL = "";
+function initSupport(){
+  const a = $("btnSupport");
+  if (!SUPPORT_URL || !a) return;
+  a.href = SUPPORT_URL; a.hidden = false;
+}
+function initPWA(){
+  if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  if (window.claude) return; // dentro do Claude o botão é do app desktop
+  let deferred = null; const b = $("btnInstall");
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); deferred = e; b.hidden = false;
+    b.onclick = async () => {
+      if (!deferred) return; deferred.prompt();
+      const r = await deferred.userChoice.catch(() => null); deferred = null; b.hidden = true;
+      if (r && r.outcome === "accepted") toast("Instalando o Mural de Estudos…");
+    };
+  });
+  window.addEventListener("appinstalled", () => { b.hidden = true; });
+}
+
+initPWA();
+initSupport();
 initDesktop();
 initStore();
 render();
