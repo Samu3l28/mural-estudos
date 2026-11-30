@@ -27,3 +27,9 @@ Também dá para gerar pelo GitHub: aba **Actions → Build Windows → Run work
 
 ## Vercel
 O `.vercelignore` impede que os arquivos do Electron subam para o site. O deploy continua igual: `vercel --prod` na pasta.
+
+## Idiomas
+O app abre sozinho no idioma do aparelho (do Windows, do celular ou do navegador): português, inglês, espanhol, francês, alemão, italiano, árabe (da direita para a esquerda), russo, turco, hindi, chinês e japonês. Qualquer outro idioma abre em inglês.
+- O botão com o globo 🌐 na barra de cima troca o idioma na hora, e a escolha fica salva.
+- Os textos ficam no bloco `MURAL_LANGS` no começo do script do `index.html`. Para adicionar um idioma, copie o bloco `en`, troque o código (ex.: `nl`) e traduza.
+- As anotações do usuário não são traduzidas, só os botões e mensagens do app.

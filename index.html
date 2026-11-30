@@ -51,7 +51,7 @@ button{cursor:pointer}
 .ibtn svg{width:20px;height:20px}
 .ibtn.on{background:var(--surface-2);color:var(--accent)}
 .title-wrap{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}
-.board-title{font-family:var(--f-head);font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;background:transparent;padding:4px 6px;border-radius:8px;text-align:left;max-width:100%}
+.board-title{font-family:var(--f-head);font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;background:transparent;padding:4px 6px;border-radius:8px;text-align:start;max-width:100%}
 .board-title:hover{background:var(--surface-2)}
 input.board-title{width:100%;background:var(--surface-2);outline:none}
 .status{font-size:12px;color:var(--muted);white-space:nowrap;flex:none}
@@ -82,7 +82,7 @@ input.board-title{width:100%;background:var(--surface-2);outline:none}
 .note.dim{opacity:.22}
 .note.hit{outline:3px solid var(--accent);outline-offset:2px}
 .c-yellow{background:var(--n-yellow)} .c-pink{background:var(--n-pink)} .c-green{background:var(--n-green)} .c-blue{background:var(--n-blue)} .c-orange{background:var(--n-orange)} .c-lilac{background:var(--n-lilac)} .c-white{background:var(--n-white)}
-.note-head{display:flex;align-items:center;gap:6px;padding:6px 4px 4px 10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
+.note-head{display:flex;align-items:center;gap:6px;padding-block:6px 4px;padding-inline:10px 4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
 .note.dragging .note-head{cursor:grabbing}
 .grip{width:14px;height:14px;flex:none;opacity:.45}
 .kind{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--note-muted);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -93,7 +93,7 @@ input.board-title{width:100%;background:var(--surface-2);outline:none}
 .note-title{font-family:var(--f-head);font-weight:600;font-size:16px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
 .note-body p{margin:0 0 6px}
 .note-body h4{font-family:var(--f-head);font-size:14px;margin:8px 0 4px}
-.note-body ul,.note-body ol{margin:0 0 6px;padding-left:18px}
+.note-body ul,.note-body ol{margin:0 0 6px;padding:0;padding-inline-start:18px}
 .note-body code{background:var(--note-line);padding:1px 4px;border-radius:4px;font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
 .note-body a{color:inherit}
 .note-empty{color:var(--note-muted);font-style:italic}
@@ -114,15 +114,15 @@ input.board-title{width:100%;background:var(--surface-2);outline:none}
 .resize{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(30,33,29,.18) 50%);border-bottom-right-radius:14px}
 
 /* botões flutuantes */
-.fab-wrap{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.fab{height:52px;padding:0 20px 0 16px;border-radius:16px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+.fab-wrap{position:absolute;inset-inline-end:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.fab{height:52px;padding-block:0;padding-inline:16px 20px;border-radius:16px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
 .fab svg{width:20px;height:20px}
 .addmenu{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:6px;display:flex;flex-direction:column;min-width:220px}
-.addmenu button{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:transparent;padding:10px;border-radius:10px}
+.addmenu button{display:flex;gap:10px;align-items:center;text-align:start;border:0;background:transparent;padding:10px;border-radius:10px}
 .addmenu button:hover{background:var(--surface-2)}
 .addmenu small{display:block;color:var(--muted);font-size:12px}
 .sw{width:22px;height:22px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.zoom{position:absolute;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:3px}
+.zoom{position:absolute;inset-inline-start:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:3px}
 .zoom .ibtn{width:36px;height:36px}
 .zoom span{min-width:46px;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--muted);border:0;background:transparent}
 
@@ -130,12 +130,12 @@ input.board-title{width:100%;background:var(--surface-2);outline:none}
 .scrim{position:fixed;inset:0;background:rgba(10,16,13,.35);z-index:40}
 .drawer{position:fixed;top:0;bottom:0;left:0;width:min(330px,88vw);background:var(--surface);z-index:41;display:flex;flex-direction:column;border-right:1px solid var(--line);box-shadow:var(--shadow);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);transform:translateX(-102%);transition:transform .2s ease}
 .drawer.open{transform:none}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 8px 18px}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-block:14px 8px;padding-inline:18px 12px}
 .drawer-head h2{font-family:var(--f-head);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
 .blist{flex:1;overflow:auto;padding:4px 10px;display:flex;flex-direction:column;gap:2px}
-.brow{display:flex;align-items:center;gap:10px;border-radius:12px;padding:4px 4px 4px 10px}
+.brow{display:flex;align-items:center;gap:10px;border-radius:12px;padding-block:4px;padding-inline:10px 4px}
 .brow.cur{background:var(--surface-2)}
-.brow .go{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:8px 0;display:flex;gap:10px;align-items:center}
+.brow .go{flex:1;min-width:0;border:0;background:transparent;text-align:start;padding:8px 0;display:flex;gap:10px;align-items:center}
 .brow .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brow .ct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .brow .meta{min-width:0;display:flex;flex-direction:column}
@@ -156,7 +156,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-block;white-space:nowrap
 /* editor */
 .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(10,16,13,.4);padding:16px}
 .sheet{width:min(560px,100%);max-height:min(88vh,760px);display:flex;flex-direction:column;background:var(--surface);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
-.sheet-head{display:flex;align-items:center;gap:8px;padding:12px 12px 8px 18px}
+.sheet-head{display:flex;align-items:center;gap:8px;padding-block:12px 8px;padding-inline:18px 12px}
 .sheet-head h3{flex:1;margin:0;font-family:var(--f-head);font-size:17px;font-weight:600}
 .sheet-body{overflow:auto;padding:4px 18px 14px;display:flex;flex-direction:column;gap:14px}
 .sheet-foot{display:flex;gap:8px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);flex-wrap:wrap}
@@ -197,6 +197,17 @@ input.field{width:100%}
 .mini-notes{display:flex;gap:8px;margin-bottom:4px}
 .mini-notes i{width:44px;height:40px;border-radius:3px 3px 9px 3px;box-shadow:0 3px 8px -3px rgba(0,0,0,.3)}
 .mini-notes i:nth-child(1){transform:rotate(-4deg)} .mini-notes i:nth-child(3){transform:rotate(3deg)}
+/* idiomas: seletor e escrita da direita para a esquerda (árabe) */
+.lang{position:relative;width:auto;padding:0 8px;gap:4px;display:inline-flex;align-items:center}
+.lang .lang-code{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
+.lang:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.scroller{direction:ltr}
+[dir="rtl"] .note{direction:rtl}
+.note-title,.note-body p,.note-body li,.note-body h4,.card-q,.card-a,.checks span,.brow .nm,.field{unicode-bidi:plaintext}
+[dir="rtl"] .drawer{left:auto;right:0;transform:translateX(102%);border-right:0;border-left:1px solid var(--line);padding-left:0;padding-right:env(safe-area-inset-right,0px)}
+[dir="rtl"] .drawer.open{transform:none}
+:root:is([lang="ar"],[lang="hi"],[lang="zh"],[lang="ja"]) :is(.kind,.lbl,.drawer-head h2){letter-spacing:0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -205,23 +216,28 @@ input.field{width:100%}
 
 <div class="app" id="app">
   <header class="top">
-    <button class="ibtn" id="btnMenu" aria-label="Abrir projetos" title="Projetos">
+    <button class="ibtn" id="btnMenu" data-i-aria="openProjects" data-i-title="projects" aria-label="Abrir projetos" title="Projetos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
     </button>
     <div class="title-wrap">
-      <button class="board-title" id="boardTitle" title="Renomear projeto">Mural de Estudos</button>
-      <span class="status" id="status">Carregando…</span>
+      <button class="board-title" id="boardTitle" data-i-title="renameProject" title="Renomear projeto">Mural de Estudos</button>
+      <span class="status" id="status" data-i="loading">Carregando…</span>
     </div>
     <label class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search" type="search" placeholder="Buscar no quadro ou #etiqueta" autocomplete="off">
+      <input id="search" type="search" data-i-ph="searchPh" placeholder="Buscar no quadro ou #etiqueta" autocomplete="off">
     </label>
-    <button class="ibtn only-narrow" id="btnSearch" aria-label="Buscar">
+    <button class="ibtn only-narrow" id="btnSearch" data-i-aria="search" aria-label="Buscar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </button>
-    <a class="btn sm" id="btnSupport" hidden target="_blank" rel="noopener" title="Apoie o Mural de Estudos">Apoiar ☕</a>
-    <button class="btn sm pri" id="btnInstall" hidden title="Instalar como app no computador">Instalar app</button>
-    <button class="ibtn" id="btnArrange" aria-label="Organizar post-its" title="Organizar post-its em colunas">
+    <a class="btn sm" id="btnSupport" hidden target="_blank" rel="noopener" data-i="support" data-i-title="supportTitle" title="Apoie o Mural de Estudos">Apoiar ☕</a>
+    <button class="btn sm pri" id="btnInstall" hidden data-i="install" data-i-title="installTitle" title="Instalar como app no computador">Instalar app</button>
+    <label class="ibtn lang" id="langBox" data-i-title="language" title="Idioma">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+      <span class="lang-code" id="langCode">PT</span>
+      <select id="langSelect" data-i-aria="language" aria-label="Idioma"></select>
+    </label>
+    <button class="ibtn" id="btnArrange" data-i-aria="arrange" data-i-title="arrangeTitle" aria-label="Organizar post-its" title="Organizar post-its em colunas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/></svg>
     </button>
   </header>
@@ -230,47 +246,47 @@ input.field{width:100%}
     <div class="scroller" id="scroller">
       <div class="spacer" id="spacer"><div class="canvas" id="canvas"></div></div>
     </div>
-    <div class="hint" id="hint" hidden><div><b>Quadro vazio</b>Toque em “Post-it” para anotar algo.<br>No computador, dê dois cliques no quadro.</div></div>
+    <div class="hint" id="hint" hidden><div><b data-i="emptyTitle">Quadro vazio</b><span data-i="emptyText">Toque em “Post-it” para anotar algo.</span><br><span data-i="emptyText2">No computador, dê dois cliques no quadro.</span></div></div>
     <div class="welcome" id="welcome" hidden>
       <div class="card">
         <div class="mini-notes"><i class="c-yellow"></i><i class="c-blue"></i><i class="c-pink"></i></div>
-        <h1>Crie seu primeiro projeto</h1>
-        <p>Cada projeto é um quadro próprio. Você pode ter um para a CNH agora e outro para SQL depois.</p>
+        <h1 data-i="welcomeTitle">Crie seu primeiro projeto</h1>
+        <p data-i="welcomeText">Cada projeto é um quadro próprio. Você pode ter um para a CNH agora e outro para SQL depois.</p>
         <form class="row" id="welcomeForm">
-          <input class="field" id="welcomeName" placeholder="Nome do projeto, ex.: SQL" maxlength="60">
-          <button class="btn pri" type="submit">Criar</button>
+          <input class="field" id="welcomeName" data-i-ph="welcomePh" placeholder="Nome do projeto, ex.: SQL" maxlength="60">
+          <button class="btn pri" type="submit" data-i="create">Criar</button>
         </form>
-        <button class="btn" id="btnSample">Começar com um quadro da CNH de exemplo</button>
+        <button class="btn" id="btnSample" data-i="sampleBtn">Começar com um quadro da CNH de exemplo</button>
       </div>
     </div>
     <div class="zoom" id="zoomBar">
-      <button class="ibtn" id="zoomOut" aria-label="Diminuir zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
-      <button id="zoomVal" class="ibtn" style="width:auto;padding:0 6px" title="Voltar para 100%"><span id="zoomTxt">100%</span></button>
-      <button class="ibtn" id="zoomIn" aria-label="Aumentar zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
+      <button class="ibtn" id="zoomOut" data-i-aria="zoomOut" aria-label="Diminuir zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+      <button id="zoomVal" class="ibtn" style="width:auto;padding:0 6px" data-i-title="zoomReset" title="Voltar para 100%"><span id="zoomTxt">100%</span></button>
+      <button class="ibtn" id="zoomIn" data-i-aria="zoomIn" aria-label="Aumentar zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
     </div>
     <div class="fab-wrap" id="fabWrap">
       <div class="addmenu" id="addMenu" hidden>
-        <button data-add="text"><span class="sw c-yellow"></span><span>Nota<small>Texto livre, listas, negrito</small></span></button>
-        <button data-add="list"><span class="sw c-green"></span><span>Lista<small>Itens para marcar como feitos</small></span></button>
-        <button data-add="card"><span class="sw c-blue"></span><span>Pergunta<small>Frente e verso para revisar</small></span></button>
+        <button data-add="text"><span class="sw c-yellow"></span><span><span data-i="kText">Nota</span><small data-i="kTextD">Texto livre, listas, negrito</small></span></button>
+        <button data-add="list"><span class="sw c-green"></span><span><span data-i="kList">Lista</span><small data-i="kListD">Itens para marcar como feitos</small></span></button>
+        <button data-add="card"><span class="sw c-blue"></span><span><span data-i="kCard">Pergunta</span><small data-i="kCardD">Frente e verso para revisar</small></span></button>
       </div>
-      <button class="fab" id="fab" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Post-it</button>
+      <button class="fab" id="fab" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span data-i="fab">Post-it</span></button>
     </div>
   </main>
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" aria-label="Projetos">
-  <div class="drawer-head"><h2>Projetos</h2><button class="ibtn" id="btnCloseDrawer" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<aside class="drawer" id="drawer" data-i-aria="projects" aria-label="Projetos">
+  <div class="drawer-head"><h2 data-i="projects">Projetos</h2><button class="ibtn" id="btnCloseDrawer" data-i-aria="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="blist" id="blist"></div>
   <form class="newb" id="newBoardForm">
-    <input class="field" id="newBoardName" placeholder="Novo projeto" maxlength="60">
-    <button class="btn pri" type="submit">Criar</button>
+    <input class="field" id="newBoardName" data-i-ph="newProject" placeholder="Novo projeto" maxlength="60">
+    <button class="btn pri" type="submit" data-i="create">Criar</button>
   </form>
   <div class="drawer-foot" id="drawerFoot"></div>
   <div class="newb" style="border-top:0;padding-top:0">
-    <button class="btn sm" id="btnExport" type="button">Exportar backup</button>
-    <button class="btn sm" id="btnImport" type="button">Importar backup</button>
+    <button class="btn sm" id="btnExport" type="button" data-i="export">Exportar backup</button>
+    <button class="btn sm" id="btnImport" type="button" data-i="import">Importar backup</button>
     <input type="file" id="importFile" accept="application/json,.json" hidden>
   </div>
 </aside>
@@ -278,29 +294,29 @@ input.field{width:100%}
 <div class="modal" id="modal" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-head"><h3 id="sheetTitle">Editar post-it</h3>
-      <button class="ibtn" id="btnCloseEditor" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <button class="ibtn" id="btnCloseEditor" data-i-aria="close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="sheet-body">
-      <div><span class="lbl">Tipo</span>
-        <div class="seg" id="edType"><button data-t="text">Nota</button><button data-t="list">Lista</button><button data-t="card">Pergunta</button></div></div>
-      <div id="edTitleWrap"><label class="lbl" for="edTitle">Título</label><input class="field" id="edTitle" maxlength="120" placeholder="Opcional"></div>
-      <div id="edTextWrap"><label class="lbl" for="edBody">Anotação</label>
-        <textarea class="field" id="edBody" rows="7" placeholder="Escreva o que quiser…"></textarea>
-        <div class="help">Dicas: **negrito**, *itálico*, linhas começando com “- ” viram lista, “# ” vira subtítulo. Links com https:// ficam clicáveis.</div></div>
-      <div id="edListWrap"><span class="lbl">Itens</span>
+      <div><span class="lbl" data-i="type">Tipo</span>
+        <div class="seg" id="edType"><button data-t="text" data-i="kText">Nota</button><button data-t="list" data-i="kList">Lista</button><button data-t="card" data-i="kCard">Pergunta</button></div></div>
+      <div id="edTitleWrap"><label class="lbl" for="edTitle" data-i="title">Título</label><input class="field" id="edTitle" maxlength="120" data-i-ph="optional" placeholder="Opcional"></div>
+      <div id="edTextWrap"><label class="lbl" for="edBody" data-i="noteLbl">Anotação</label>
+        <textarea class="field" id="edBody" rows="7" data-i-ph="notePh" placeholder="Escreva o que quiser…"></textarea>
+        <div class="help" data-i="mdHelp">Dicas: **negrito**, *itálico*, linhas começando com “- ” viram lista, “# ” vira subtítulo. Links com https:// ficam clicáveis.</div></div>
+      <div id="edListWrap"><span class="lbl" data-i="items">Itens</span>
         <div class="items" id="edItems"></div>
-        <div class="item" style="margin-top:6px"><input class="field" id="edNewItem" placeholder="Novo item e Enter"><button class="btn sm" id="edAddItem" type="button">Adicionar</button></div></div>
+        <div class="item" style="margin-top:6px"><input class="field" id="edNewItem" data-i-ph="newItemPh" placeholder="Novo item e Enter"><button class="btn sm" id="edAddItem" type="button" data-i="add">Adicionar</button></div></div>
       <div id="edCardWrap" style="display:flex;flex-direction:column;gap:12px">
-        <div><label class="lbl" for="edFront">Pergunta (frente)</label><textarea class="field" id="edFront" rows="3" style="min-height:80px" placeholder="Ex.: O que significa a placa R-1?"></textarea></div>
-        <div><label class="lbl" for="edBack">Resposta (verso)</label><textarea class="field" id="edBack" rows="3" style="min-height:80px" placeholder="Ex.: Parada obrigatória"></textarea></div>
+        <div><label class="lbl" for="edFront" data-i="front">Pergunta (frente)</label><textarea class="field" id="edFront" rows="3" style="min-height:80px" data-i-ph="frontPh" placeholder="Ex.: O que significa a placa R-1?"></textarea></div>
+        <div><label class="lbl" for="edBack" data-i="back">Resposta (verso)</label><textarea class="field" id="edBack" rows="3" style="min-height:80px" data-i-ph="backPh" placeholder="Ex.: Parada obrigatória"></textarea></div>
       </div>
-      <div><span class="lbl">Cor</span><div class="swatches" id="edColors"></div></div>
-      <div><label class="lbl" for="edTags">Etiquetas</label><input class="field" id="edTags" placeholder="Separe por vírgula, ex.: placas, revisar"></div>
+      <div><span class="lbl" data-i="color">Cor</span><div class="swatches" id="edColors"></div></div>
+      <div><label class="lbl" for="edTags" data-i="tags">Etiquetas</label><input class="field" id="edTags" data-i-ph="tagsPh" placeholder="Separe por vírgula, ex.: placas, revisar"></div>
     </div>
     <div class="sheet-foot">
       <span id="delZone"><button class="btn danger" id="edDelete" type="button">Apagar</button></span>
-      <button class="btn" id="edDup" type="button">Duplicar</button>
+      <button class="btn" id="edDup" type="button" data-i="dup">Duplicar</button>
       <span class="grow"></span>
-      <button class="btn pri" id="edDone" type="button">Concluir</button>
+      <button class="btn pri" id="edDone" type="button" data-i="done">Concluir</button>
     </div>
   </div>
 </div>
@@ -308,12 +324,478 @@ input.field{width:100%}
 <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="toastAct" hidden></button></div>
 
 <script>
+/* ---------- idiomas ----------
+   Cada idioma é um bloco abaixo. Para adicionar outro, copie o bloco "en", troque o código (ex.: "nl")
+   e traduza os textos. O que faltar cai para o inglês. {n}, {name} etc. são trocados pelo app. */
+const MURAL_LANGS = {
+pt: { _name:"Português",
+  appName:"Mural de Estudos", metaDesc:"Quadro de post-its para estudar: notas, listas e cartões de pergunta e resposta. Funciona offline e salva tudo no seu computador.",
+  projects:"Projetos", openProjects:"Abrir projetos", renameProject:"Renomear projeto", loading:"Carregando…",
+  searchPh:"Buscar no quadro ou #etiqueta", search:"Buscar", support:"Apoiar ☕", supportTitle:"Apoie o Mural de Estudos",
+  install:"Instalar app", installTitle:"Instalar como app no computador", arrange:"Organizar post-its", arrangeTitle:"Organizar post-its em colunas",
+  language:"Idioma", emptyTitle:"Quadro vazio", emptyText:"Toque em “Post-it” para anotar algo.", emptyText2:"No computador, dê dois cliques no quadro.",
+  welcomeTitle:"Crie seu primeiro projeto", welcomeText:"Cada projeto é um quadro próprio. Você pode ter um para a CNH agora e outro para SQL depois.",
+  welcomePh:"Nome do projeto, ex.: SQL", create:"Criar", sampleBtn:"Começar com um quadro da CNH de exemplo",
+  zoomOut:"Diminuir zoom", zoomIn:"Aumentar zoom", zoomReset:"Voltar para 100%",
+  kText:"Nota", kTextD:"Texto livre, listas, negrito", kList:"Lista", kListD:"Itens para marcar como feitos", kCard:"Pergunta", kCardD:"Frente e verso para revisar",
+  fab:"Post-it", close:"Fechar", newProject:"Novo projeto", export:"Exportar backup", import:"Importar backup",
+  editNote:"Editar post-it", newNote:"Novo post-it", type:"Tipo", title:"Título", optional:"Opcional", noteLbl:"Anotação", notePh:"Escreva o que quiser…",
+  mdHelp:"Dicas: **negrito**, *itálico*, linhas começando com “- ” viram lista, “# ” vira subtítulo. Links com https:// ficam clicáveis.",
+  items:"Itens", newItemPh:"Novo item e Enter", add:"Adicionar",
+  front:"Pergunta (frente)", frontPh:"Ex.: O que significa a placa R-1?", back:"Resposta (verso)", backPh:"Ex.: Parada obrigatória",
+  color:"Cor", tags:"Etiquetas", tagsPh:"Separe por vírgula, ex.: placas, revisar", del:"Apagar", dup:"Duplicar", done:"Concluir",
+  colors:{yellow:"Amarelo",pink:"Rosa",green:"Verde",blue:"Azul",orange:"Laranja",lilac:"Lilás",white:"Branco"},
+  noPerm:"Sem permissão para salvar", savedPC:"Salvo neste computador", savedBrowser:"Salvo só neste navegador", saving:"Salvando…", saved:"Salvo",
+  noConn:"Sem conexão com o salvamento ainda…", saveUnavail:"Salvamento indisponível",
+  errAccess:"Este quadro não pode ser salvo com o seu acesso.", errQuota:"O espaço de armazenamento acabou. Apague post-its ou projetos antigos.", errSave:"Não consegui salvar agora. Vou tentar de novo quando você editar.",
+  rename:"Renomear", delProject:"Apagar projeto", nPostits:{one:"{n} post-it", other:"{n} post-its"}, confirmDel:"Apagar “{name}” e {count}?", cancel:"Cancelar",
+  drawerDb:"Seus projetos ficam salvos na sua conta e aparecem no computador e no celular.",
+  drawerLocal:"Tudo fica salvo neste navegador. Para levar para outro aparelho ou não perder nada se limpar o navegador, exporte um backup de vez em quando.",
+  progress:"{done} de {total}", emptyList:"Lista vazia. Toque para adicionar itens.", writeQ:"Escreva uma pergunta.", noAnswer:"(sem resposta)",
+  right:"Acertei", wrong:"Errei", hide:"Esconder", show:"Ver resposta", score:"Acertos {r} · Erros {w}", tapWrite:"Toque para escrever.", edit:"Editar",
+  deleted:"Post-it apagado", undo:"Desfazer", arranged:"Post-its organizados em colunas", duplicated:"Post-it duplicado", itemDone:"Feito", removeItem:"Remover item",
+  installingDesk:"Instalando o app no seu computador…", installFailDesk:"Não foi possível instalar agora. Tente pelo menu do artifact: Instalar como app.", installFail:"Não foi possível instalar agora.",
+  exported:"Backup exportado", nImported:{one:"{n} projeto importado", other:"{n} projetos importados"}, badBackup:"Esse arquivo não é um backup do Mural de Estudos.",
+  installingApp:"Instalando o Mural de Estudos…" },
+
+en: { _name:"English",
+  appName:"Study Board", metaDesc:"A post-it board for studying: notes, checklists and question-and-answer cards. Works offline and saves everything on your device.",
+  projects:"Projects", openProjects:"Open projects", renameProject:"Rename project", loading:"Loading…",
+  searchPh:"Search the board or #tag", search:"Search", support:"Support ☕", supportTitle:"Support Study Board",
+  install:"Install app", installTitle:"Install as an app on your computer", arrange:"Arrange post-its", arrangeTitle:"Arrange post-its in columns",
+  language:"Language", emptyTitle:"Empty board", emptyText:"Tap “Post-it” to write something down.", emptyText2:"On a computer, double-click the board.",
+  welcomeTitle:"Create your first project", welcomeText:"Each project is its own board. You could have one for English now and another for math later.",
+  welcomePh:"Project name, e.g. Math", create:"Create", sampleBtn:"Start with an example board",
+  zoomOut:"Zoom out", zoomIn:"Zoom in", zoomReset:"Back to 100%",
+  kText:"Note", kTextD:"Free text, lists, bold", kList:"List", kListD:"Items to check off", kCard:"Question", kCardD:"Front and back to review",
+  fab:"Post-it", close:"Close", newProject:"New project", export:"Export backup", import:"Import backup",
+  editNote:"Edit post-it", newNote:"New post-it", type:"Type", title:"Title", optional:"Optional", noteLbl:"Note", notePh:"Write anything…",
+  mdHelp:"Tips: **bold**, *italic*, lines starting with “- ” become a list, “# ” becomes a subheading. Links with https:// are clickable.",
+  items:"Items", newItemPh:"New item, then Enter", add:"Add",
+  front:"Question (front)", frontPh:"E.g. What is the chemical formula of water?", back:"Answer (back)", backPh:"E.g. H₂O",
+  color:"Color", tags:"Tags", tagsPh:"Separate with commas, e.g. vocabulary, review", del:"Delete", dup:"Duplicate", done:"Done",
+  colors:{yellow:"Yellow",pink:"Pink",green:"Green",blue:"Blue",orange:"Orange",lilac:"Lilac",white:"White"},
+  noPerm:"No permission to save", savedPC:"Saved on this computer", savedBrowser:"Saved in this browser only", saving:"Saving…", saved:"Saved",
+  noConn:"Can't reach storage yet…", saveUnavail:"Saving unavailable",
+  errAccess:"This board can't be saved with your access.", errQuota:"Storage is full. Delete old post-its or projects.", errSave:"Couldn't save right now. I'll try again when you edit.",
+  rename:"Rename", delProject:"Delete project", nPostits:{one:"{n} post-it", other:"{n} post-its"}, confirmDel:"Delete “{name}” and {count}?", cancel:"Cancel",
+  drawerDb:"Your projects are saved to your account and show up on your computer and phone.",
+  drawerLocal:"Everything is saved in this browser. To move to another device, or so nothing is lost if you clear the browser, export a backup now and then.",
+  progress:"{done} of {total}", emptyList:"Empty list. Tap to add items.", writeQ:"Write a question.", noAnswer:"(no answer)",
+  right:"Got it", wrong:"Missed it", hide:"Hide", show:"Show answer", score:"Right {r} · Wrong {w}", tapWrite:"Tap to write.", edit:"Edit",
+  deleted:"Post-it deleted", undo:"Undo", arranged:"Post-its arranged in columns", duplicated:"Post-it duplicated", itemDone:"Done", removeItem:"Remove item",
+  installingDesk:"Installing the app on your computer…", installFailDesk:"Couldn't install right now. Try the artifact menu: Install as app.", installFail:"Couldn't install right now.",
+  exported:"Backup exported", nImported:{one:"{n} project imported", other:"{n} projects imported"}, badBackup:"This file isn't a Study Board backup.",
+  installingApp:"Installing Study Board…",
+  sample:{ name:"Example", tag:"example", listT:"This week's goals", items:["Review my notes","Do 10 practice questions","Read one chapter","Sleep well before the test"],
+    howT:"How to use the board", howB:"- Drag a post-it by its top bar\n- Tap a post-it to edit it\n- Use **#tags** to find things fast\n- Export a backup from the projects menu",
+    q1:"What does a Question post-it do?", a1:"It hides the answer until you tap “Show answer”. Mark whether you got it right to track your progress.",
+    q2:"What is the chemical formula of water?", a2:"H₂O: two hydrogen atoms and one oxygen atom.",
+    doubtT:"My doubts", doubtB:"Write down what you get wrong in practice tests so you can review it later." } },
+
+es: { _name:"Español",
+  appName:"Mural de Estudio", metaDesc:"Tablero de post-its para estudiar: notas, listas y tarjetas de pregunta y respuesta. Funciona sin conexión y guarda todo en tu dispositivo.",
+  projects:"Proyectos", openProjects:"Abrir proyectos", renameProject:"Cambiar nombre del proyecto", loading:"Cargando…",
+  searchPh:"Buscar en el tablero o #etiqueta", search:"Buscar", support:"Apoyar ☕", supportTitle:"Apoya el Mural de Estudio",
+  install:"Instalar app", installTitle:"Instalar como app en el ordenador", arrange:"Organizar post-its", arrangeTitle:"Organizar post-its en columnas",
+  language:"Idioma", emptyTitle:"Tablero vacío", emptyText:"Toca “Post-it” para anotar algo.", emptyText2:"En el ordenador, haz doble clic en el tablero.",
+  welcomeTitle:"Crea tu primer proyecto", welcomeText:"Cada proyecto es un tablero propio. Puedes tener uno para inglés ahora y otro para matemáticas después.",
+  welcomePh:"Nombre del proyecto, ej.: Matemáticas", create:"Crear", sampleBtn:"Empezar con un tablero de ejemplo",
+  zoomOut:"Alejar", zoomIn:"Acercar", zoomReset:"Volver al 100%",
+  kText:"Nota", kTextD:"Texto libre, listas, negrita", kList:"Lista", kListD:"Elementos para marcar como hechos", kCard:"Pregunta", kCardD:"Anverso y reverso para repasar",
+  fab:"Post-it", close:"Cerrar", newProject:"Nuevo proyecto", export:"Exportar copia", import:"Importar copia",
+  editNote:"Editar post-it", newNote:"Nuevo post-it", type:"Tipo", title:"Título", optional:"Opcional", noteLbl:"Nota", notePh:"Escribe lo que quieras…",
+  mdHelp:"Consejos: **negrita**, *cursiva*, las líneas que empiezan con “- ” se vuelven lista, “# ” se vuelve subtítulo. Los enlaces con https:// son clicables.",
+  items:"Elementos", newItemPh:"Nuevo elemento y Enter", add:"Añadir",
+  front:"Pregunta (anverso)", frontPh:"Ej.: ¿Cuál es la fórmula química del agua?", back:"Respuesta (reverso)", backPh:"Ej.: H₂O",
+  color:"Color", tags:"Etiquetas", tagsPh:"Separa con comas, ej.: vocabulario, repasar", del:"Borrar", dup:"Duplicar", done:"Listo",
+  colors:{yellow:"Amarillo",pink:"Rosa",green:"Verde",blue:"Azul",orange:"Naranja",lilac:"Lila",white:"Blanco"},
+  noPerm:"Sin permiso para guardar", savedPC:"Guardado en este ordenador", savedBrowser:"Guardado solo en este navegador", saving:"Guardando…", saved:"Guardado",
+  noConn:"Aún sin conexión con el guardado…", saveUnavail:"Guardado no disponible",
+  errAccess:"Este tablero no se puede guardar con tu acceso.", errQuota:"Se acabó el espacio. Borra post-its o proyectos antiguos.", errSave:"No pude guardar ahora. Lo intentaré de nuevo cuando edites.",
+  rename:"Cambiar nombre", delProject:"Borrar proyecto", nPostits:{one:"{n} post-it", other:"{n} post-its"}, confirmDel:"¿Borrar “{name}” y {count}?", cancel:"Cancelar",
+  drawerDb:"Tus proyectos se guardan en tu cuenta y aparecen en el ordenador y en el móvil.",
+  drawerLocal:"Todo se guarda en este navegador. Para llevarlo a otro dispositivo o no perder nada si limpias el navegador, exporta una copia de vez en cuando.",
+  progress:"{done} de {total}", emptyList:"Lista vacía. Toca para añadir elementos.", writeQ:"Escribe una pregunta.", noAnswer:"(sin respuesta)",
+  right:"Acerté", wrong:"Fallé", hide:"Ocultar", show:"Ver respuesta", score:"Aciertos {r} · Fallos {w}", tapWrite:"Toca para escribir.", edit:"Editar",
+  deleted:"Post-it borrado", undo:"Deshacer", arranged:"Post-its organizados en columnas", duplicated:"Post-it duplicado", itemDone:"Hecho", removeItem:"Quitar elemento",
+  installingDesk:"Instalando la app en tu ordenador…", installFailDesk:"No se pudo instalar ahora. Prueba desde el menú del artifact: Instalar como app.", installFail:"No se pudo instalar ahora.",
+  exported:"Copia exportada", nImported:{one:"{n} proyecto importado", other:"{n} proyectos importados"}, badBackup:"Este archivo no es una copia del Mural de Estudio.",
+  installingApp:"Instalando el Mural de Estudio…",
+  sample:{ name:"Ejemplo", tag:"ejemplo", listT:"Metas de esta semana", items:["Repasar mis apuntes","Hacer 10 preguntas de práctica","Leer un capítulo","Dormir bien antes del examen"],
+    howT:"Cómo usar el tablero", howB:"- Arrastra un post-it por su barra superior\n- Toca un post-it para editarlo\n- Usa **#etiquetas** para encontrar rápido\n- Exporta una copia desde el menú de proyectos",
+    q1:"¿Para qué sirve un post-it de Pregunta?", a1:"Oculta la respuesta hasta que tocas “Ver respuesta”. Marca si acertaste para seguir tu progreso.",
+    q2:"¿Cuál es la fórmula química del agua?", a2:"H₂O: dos átomos de hidrógeno y uno de oxígeno.",
+    doubtT:"Mis dudas", doubtB:"Anota lo que falles en los simulacros para repasarlo después." } },
+
+fr: { _name:"Français",
+  appName:"Tableau d'Études", metaDesc:"Un tableau de post-it pour étudier : notes, listes et cartes question-réponse. Fonctionne hors ligne et enregistre tout sur votre appareil.",
+  projects:"Projets", openProjects:"Ouvrir les projets", renameProject:"Renommer le projet", loading:"Chargement…",
+  searchPh:"Rechercher ou #étiquette", search:"Rechercher", support:"Soutenir ☕", supportTitle:"Soutenir le Tableau d'Études",
+  install:"Installer l'app", installTitle:"Installer comme application sur l'ordinateur", arrange:"Ranger les post-it", arrangeTitle:"Ranger les post-it en colonnes",
+  language:"Langue", emptyTitle:"Tableau vide", emptyText:"Touchez « Post-it » pour noter quelque chose.", emptyText2:"Sur ordinateur, double-cliquez sur le tableau.",
+  welcomeTitle:"Créez votre premier projet", welcomeText:"Chaque projet a son propre tableau. Vous pouvez en avoir un pour l'anglais maintenant et un autre pour les maths plus tard.",
+  welcomePh:"Nom du projet, ex. : Maths", create:"Créer", sampleBtn:"Commencer avec un tableau d'exemple",
+  zoomOut:"Dézoomer", zoomIn:"Zoomer", zoomReset:"Revenir à 100 %",
+  kText:"Note", kTextD:"Texte libre, listes, gras", kList:"Liste", kListD:"Éléments à cocher", kCard:"Question", kCardD:"Recto et verso pour réviser",
+  fab:"Post-it", close:"Fermer", newProject:"Nouveau projet", export:"Exporter une sauvegarde", import:"Importer une sauvegarde",
+  editNote:"Modifier le post-it", newNote:"Nouveau post-it", type:"Type", title:"Titre", optional:"Facultatif", noteLbl:"Note", notePh:"Écrivez ce que vous voulez…",
+  mdHelp:"Astuces : **gras**, *italique*, les lignes qui commencent par « - » deviennent une liste, « # » devient un sous-titre. Les liens en https:// sont cliquables.",
+  items:"Éléments", newItemPh:"Nouvel élément puis Entrée", add:"Ajouter",
+  front:"Question (recto)", frontPh:"Ex. : Quelle est la formule chimique de l'eau ?", back:"Réponse (verso)", backPh:"Ex. : H₂O",
+  color:"Couleur", tags:"Étiquettes", tagsPh:"Séparez par des virgules, ex. : vocabulaire, réviser", del:"Supprimer", dup:"Dupliquer", done:"Terminer",
+  colors:{yellow:"Jaune",pink:"Rose",green:"Vert",blue:"Bleu",orange:"Orange",lilac:"Lilas",white:"Blanc"},
+  noPerm:"Pas d'autorisation pour enregistrer", savedPC:"Enregistré sur cet ordinateur", savedBrowser:"Enregistré dans ce navigateur uniquement", saving:"Enregistrement…", saved:"Enregistré",
+  noConn:"Pas encore de connexion à l'enregistrement…", saveUnavail:"Enregistrement indisponible",
+  errAccess:"Ce tableau ne peut pas être enregistré avec votre accès.", errQuota:"L'espace de stockage est plein. Supprimez d'anciens post-it ou projets.", errSave:"Impossible d'enregistrer pour l'instant. Nouvel essai à votre prochaine modification.",
+  rename:"Renommer", delProject:"Supprimer le projet", nPostits:{one:"{n} post-it", other:"{n} post-it"}, confirmDel:"Supprimer « {name} » et {count} ?", cancel:"Annuler",
+  drawerDb:"Vos projets sont enregistrés dans votre compte et apparaissent sur l'ordinateur et le téléphone.",
+  drawerLocal:"Tout est enregistré dans ce navigateur. Pour passer à un autre appareil, ou ne rien perdre si vous videz le navigateur, exportez une sauvegarde de temps en temps.",
+  progress:"{done} sur {total}", emptyList:"Liste vide. Touchez pour ajouter des éléments.", writeQ:"Écrivez une question.", noAnswer:"(pas de réponse)",
+  right:"Réussi", wrong:"Raté", hide:"Masquer", show:"Voir la réponse", score:"Réussites {r} · Erreurs {w}", tapWrite:"Touchez pour écrire.", edit:"Modifier",
+  deleted:"Post-it supprimé", undo:"Annuler", arranged:"Post-it rangés en colonnes", duplicated:"Post-it dupliqué", itemDone:"Fait", removeItem:"Retirer l'élément",
+  installingDesk:"Installation de l'app sur votre ordinateur…", installFailDesk:"Installation impossible pour l'instant. Essayez le menu de l'artifact : Installer comme app.", installFail:"Installation impossible pour l'instant.",
+  exported:"Sauvegarde exportée", nImported:{one:"{n} projet importé", other:"{n} projets importés"}, badBackup:"Ce fichier n'est pas une sauvegarde du Tableau d'Études.",
+  installingApp:"Installation du Tableau d'Études…",
+  sample:{ name:"Exemple", tag:"exemple", listT:"Objectifs de la semaine", items:["Relire mes notes","Faire 10 questions d'entraînement","Lire un chapitre","Bien dormir avant l'examen"],
+    howT:"Comment utiliser le tableau", howB:"- Déplacez un post-it par sa barre du haut\n- Touchez un post-it pour le modifier\n- Utilisez des **#étiquettes** pour retrouver vite\n- Exportez une sauvegarde depuis le menu des projets",
+    q1:"À quoi sert un post-it Question ?", a1:"Il cache la réponse jusqu'à ce que vous touchiez « Voir la réponse ». Indiquez si vous avez réussi pour suivre vos progrès.",
+    q2:"Quelle est la formule chimique de l'eau ?", a2:"H₂O : deux atomes d'hydrogène et un atome d'oxygène.",
+    doubtT:"Mes doutes", doubtB:"Notez ce que vous ratez aux examens blancs pour le revoir plus tard." } },
+
+de: { _name:"Deutsch",
+  appName:"Lernwand", metaDesc:"Eine Haftnotiz-Wand zum Lernen: Notizen, Checklisten und Frage-Antwort-Karten. Funktioniert offline und speichert alles auf deinem Gerät.",
+  projects:"Projekte", openProjects:"Projekte öffnen", renameProject:"Projekt umbenennen", loading:"Wird geladen…",
+  searchPh:"Wand durchsuchen oder #Schlagwort", search:"Suchen", support:"Unterstützen ☕", supportTitle:"Lernwand unterstützen",
+  install:"App installieren", installTitle:"Als App auf dem Computer installieren", arrange:"Notizen anordnen", arrangeTitle:"Notizen in Spalten anordnen",
+  language:"Sprache", emptyTitle:"Leere Wand", emptyText:"Tippe auf „Post-it“, um etwas zu notieren.", emptyText2:"Am Computer: Doppelklick auf die Wand.",
+  welcomeTitle:"Erstelle dein erstes Projekt", welcomeText:"Jedes Projekt ist eine eigene Wand. Du kannst eine für Englisch haben und später eine für Mathe.",
+  welcomePh:"Projektname, z. B. Mathe", create:"Erstellen", sampleBtn:"Mit einer Beispielwand starten",
+  zoomOut:"Verkleinern", zoomIn:"Vergrößern", zoomReset:"Zurück auf 100 %",
+  kText:"Notiz", kTextD:"Freier Text, Listen, fett", kList:"Liste", kListD:"Punkte zum Abhaken", kCard:"Frage", kCardD:"Vorder- und Rückseite zum Wiederholen",
+  fab:"Post-it", close:"Schließen", newProject:"Neues Projekt", export:"Sicherung exportieren", import:"Sicherung importieren",
+  editNote:"Post-it bearbeiten", newNote:"Neues Post-it", type:"Typ", title:"Titel", optional:"Optional", noteLbl:"Notiz", notePh:"Schreib, was du willst…",
+  mdHelp:"Tipps: **fett**, *kursiv*, Zeilen mit „- “ am Anfang werden zur Liste, „# “ wird zur Zwischenüberschrift. Links mit https:// sind anklickbar.",
+  items:"Punkte", newItemPh:"Neuer Punkt, dann Enter", add:"Hinzufügen",
+  front:"Frage (Vorderseite)", frontPh:"Z. B.: Wie lautet die chemische Formel von Wasser?", back:"Antwort (Rückseite)", backPh:"Z. B.: H₂O",
+  color:"Farbe", tags:"Schlagwörter", tagsPh:"Mit Komma trennen, z. B. Vokabeln, wiederholen", del:"Löschen", dup:"Duplizieren", done:"Fertig",
+  colors:{yellow:"Gelb",pink:"Rosa",green:"Grün",blue:"Blau",orange:"Orange",lilac:"Flieder",white:"Weiß"},
+  noPerm:"Keine Berechtigung zum Speichern", savedPC:"Auf diesem Computer gespeichert", savedBrowser:"Nur in diesem Browser gespeichert", saving:"Wird gespeichert…", saved:"Gespeichert",
+  noConn:"Noch keine Verbindung zum Speicher…", saveUnavail:"Speichern nicht verfügbar",
+  errAccess:"Diese Wand kann mit deinem Zugriff nicht gespeichert werden.", errQuota:"Der Speicher ist voll. Lösche alte Post-its oder Projekte.", errSave:"Speichern gerade nicht möglich. Ich versuche es bei der nächsten Änderung erneut.",
+  rename:"Umbenennen", delProject:"Projekt löschen", nPostits:{one:"{n} Post-it", other:"{n} Post-its"}, confirmDel:"„{name}“ und {count} löschen?", cancel:"Abbrechen",
+  drawerDb:"Deine Projekte werden in deinem Konto gespeichert und erscheinen auf Computer und Handy.",
+  drawerLocal:"Alles wird in diesem Browser gespeichert. Exportiere ab und zu eine Sicherung, um auf ein anderes Gerät zu wechseln oder nichts zu verlieren, wenn du den Browser leerst.",
+  progress:"{done} von {total}", emptyList:"Leere Liste. Tippe, um Punkte hinzuzufügen.", writeQ:"Schreib eine Frage.", noAnswer:"(keine Antwort)",
+  right:"Gewusst", wrong:"Falsch", hide:"Verbergen", show:"Antwort zeigen", score:"Richtig {r} · Falsch {w}", tapWrite:"Tippe zum Schreiben.", edit:"Bearbeiten",
+  deleted:"Post-it gelöscht", undo:"Rückgängig", arranged:"Post-its in Spalten angeordnet", duplicated:"Post-it dupliziert", itemDone:"Erledigt", removeItem:"Punkt entfernen",
+  installingDesk:"App wird auf deinem Computer installiert…", installFailDesk:"Installation gerade nicht möglich. Versuche es über das Artifact-Menü: Als App installieren.", installFail:"Installation gerade nicht möglich.",
+  exported:"Sicherung exportiert", nImported:{one:"{n} Projekt importiert", other:"{n} Projekte importiert"}, badBackup:"Diese Datei ist keine Sicherung der Lernwand.",
+  installingApp:"Lernwand wird installiert…",
+  sample:{ name:"Beispiel", tag:"beispiel", listT:"Ziele dieser Woche", items:["Meine Notizen wiederholen","10 Übungsfragen machen","Ein Kapitel lesen","Vor der Prüfung gut schlafen"],
+    howT:"So benutzt du die Wand", howB:"- Zieh ein Post-it an seiner oberen Leiste\n- Tippe auf ein Post-it, um es zu bearbeiten\n- Nutze **#Schlagwörter**, um schnell etwas zu finden\n- Exportiere eine Sicherung im Projektmenü",
+    q1:"Wozu dient ein Frage-Post-it?", a1:"Es verbirgt die Antwort, bis du auf „Antwort zeigen“ tippst. Markiere, ob du richtig lagst, um deinen Fortschritt zu sehen.",
+    q2:"Wie lautet die chemische Formel von Wasser?", a2:"H₂O: zwei Wasserstoffatome und ein Sauerstoffatom.",
+    doubtT:"Meine Fragen", doubtB:"Schreib auf, was du in Probeprüfungen falsch hattest, um es später zu wiederholen." } },
+
+it: { _name:"Italiano",
+  appName:"Bacheca di Studio", metaDesc:"Una bacheca di post-it per studiare: note, liste e schede domanda e risposta. Funziona offline e salva tutto sul tuo dispositivo.",
+  projects:"Progetti", openProjects:"Apri progetti", renameProject:"Rinomina progetto", loading:"Caricamento…",
+  searchPh:"Cerca nella bacheca o #etichetta", search:"Cerca", support:"Sostieni ☕", supportTitle:"Sostieni la Bacheca di Studio",
+  install:"Installa app", installTitle:"Installa come app sul computer", arrange:"Ordina i post-it", arrangeTitle:"Ordina i post-it in colonne",
+  language:"Lingua", emptyTitle:"Bacheca vuota", emptyText:"Tocca “Post-it” per annotare qualcosa.", emptyText2:"Sul computer, fai doppio clic sulla bacheca.",
+  welcomeTitle:"Crea il tuo primo progetto", welcomeText:"Ogni progetto è una bacheca a sé. Puoi averne una per l'inglese adesso e un'altra per la matematica dopo.",
+  welcomePh:"Nome del progetto, es.: Matematica", create:"Crea", sampleBtn:"Inizia con una bacheca di esempio",
+  zoomOut:"Riduci", zoomIn:"Ingrandisci", zoomReset:"Torna al 100%",
+  kText:"Nota", kTextD:"Testo libero, elenchi, grassetto", kList:"Lista", kListD:"Voci da spuntare", kCard:"Domanda", kCardD:"Fronte e retro per ripassare",
+  fab:"Post-it", close:"Chiudi", newProject:"Nuovo progetto", export:"Esporta backup", import:"Importa backup",
+  editNote:"Modifica post-it", newNote:"Nuovo post-it", type:"Tipo", title:"Titolo", optional:"Facoltativo", noteLbl:"Nota", notePh:"Scrivi quello che vuoi…",
+  mdHelp:"Suggerimenti: **grassetto**, *corsivo*, le righe che iniziano con “- ” diventano un elenco, “# ” diventa un sottotitolo. I link con https:// sono cliccabili.",
+  items:"Voci", newItemPh:"Nuova voce e Invio", add:"Aggiungi",
+  front:"Domanda (fronte)", frontPh:"Es.: Qual è la formula chimica dell'acqua?", back:"Risposta (retro)", backPh:"Es.: H₂O",
+  color:"Colore", tags:"Etichette", tagsPh:"Separa con virgole, es.: vocaboli, ripassare", del:"Elimina", dup:"Duplica", done:"Fatto",
+  colors:{yellow:"Giallo",pink:"Rosa",green:"Verde",blue:"Blu",orange:"Arancione",lilac:"Lilla",white:"Bianco"},
+  noPerm:"Nessun permesso per salvare", savedPC:"Salvato su questo computer", savedBrowser:"Salvato solo in questo browser", saving:"Salvataggio…", saved:"Salvato",
+  noConn:"Ancora nessuna connessione al salvataggio…", saveUnavail:"Salvataggio non disponibile",
+  errAccess:"Questa bacheca non può essere salvata con il tuo accesso.", errQuota:"Spazio esaurito. Elimina post-it o progetti vecchi.", errSave:"Non riesco a salvare ora. Riproverò alla prossima modifica.",
+  rename:"Rinomina", delProject:"Elimina progetto", nPostits:{one:"{n} post-it", other:"{n} post-it"}, confirmDel:"Eliminare “{name}” e {count}?", cancel:"Annulla",
+  drawerDb:"I tuoi progetti sono salvati nel tuo account e compaiono sul computer e sul telefono.",
+  drawerLocal:"Tutto è salvato in questo browser. Per passare a un altro dispositivo, o per non perdere nulla se svuoti il browser, esporta un backup ogni tanto.",
+  progress:"{done} di {total}", emptyList:"Lista vuota. Tocca per aggiungere voci.", writeQ:"Scrivi una domanda.", noAnswer:"(nessuna risposta)",
+  right:"Giusto", wrong:"Sbagliato", hide:"Nascondi", show:"Mostra risposta", score:"Giuste {r} · Sbagliate {w}", tapWrite:"Tocca per scrivere.", edit:"Modifica",
+  deleted:"Post-it eliminato", undo:"Annulla", arranged:"Post-it ordinati in colonne", duplicated:"Post-it duplicato", itemDone:"Fatto", removeItem:"Rimuovi voce",
+  installingDesk:"Installazione dell'app sul computer…", installFailDesk:"Impossibile installare ora. Prova dal menu dell'artifact: Installa come app.", installFail:"Impossibile installare ora.",
+  exported:"Backup esportato", nImported:{one:"{n} progetto importato", other:"{n} progetti importati"}, badBackup:"Questo file non è un backup della Bacheca di Studio.",
+  installingApp:"Installazione della Bacheca di Studio…",
+  sample:{ name:"Esempio", tag:"esempio", listT:"Obiettivi della settimana", items:["Ripassare i miei appunti","Fare 10 domande di esercizio","Leggere un capitolo","Dormire bene prima dell'esame"],
+    howT:"Come usare la bacheca", howB:"- Trascina un post-it dalla barra in alto\n- Tocca un post-it per modificarlo\n- Usa le **#etichette** per trovare in fretta\n- Esporta un backup dal menu dei progetti",
+    q1:"A cosa serve un post-it Domanda?", a1:"Nasconde la risposta finché non tocchi “Mostra risposta”. Segna se hai risposto giusto per seguire i tuoi progressi.",
+    q2:"Qual è la formula chimica dell'acqua?", a2:"H₂O: due atomi di idrogeno e uno di ossigeno.",
+    doubtT:"I miei dubbi", doubtB:"Annota quello che sbagli nelle simulazioni per ripassarlo dopo." } },
+
+ar: { _name:"العربية", _dir:"rtl",
+  appName:"لوحة الدراسة", metaDesc:"لوحة ملصقات للدراسة: ملاحظات وقوائم وبطاقات سؤال وجواب. تعمل دون اتصال وتحفظ كل شيء على جهازك.",
+  projects:"المشاريع", openProjects:"فتح المشاريع", renameProject:"إعادة تسمية المشروع", loading:"جارٍ التحميل…",
+  searchPh:"ابحث في اللوحة أو #وسم", search:"بحث", support:"ادعمنا ☕", supportTitle:"ادعم لوحة الدراسة",
+  install:"تثبيت التطبيق", installTitle:"تثبيت كتطبيق على الحاسوب", arrange:"ترتيب الملصقات", arrangeTitle:"ترتيب الملصقات في أعمدة",
+  language:"اللغة", emptyTitle:"اللوحة فارغة", emptyText:"اضغط على «ملصق» لتدوين شيء ما.", emptyText2:"على الحاسوب، انقر نقرًا مزدوجًا على اللوحة.",
+  welcomeTitle:"أنشئ مشروعك الأول", welcomeText:"لكل مشروع لوحته الخاصة. يمكنك إنشاء لوحة للغة الإنجليزية الآن وأخرى للرياضيات لاحقًا.",
+  welcomePh:"اسم المشروع، مثل: الرياضيات", create:"إنشاء", sampleBtn:"ابدأ بلوحة تجريبية",
+  zoomOut:"تصغير", zoomIn:"تكبير", zoomReset:"العودة إلى 100%",
+  kText:"ملاحظة", kTextD:"نص حر، قوائم، خط عريض", kList:"قائمة", kListD:"عناصر لتعليمها كمنجزة", kCard:"سؤال", kCardD:"وجه وظهر للمراجعة",
+  fab:"ملصق", close:"إغلاق", newProject:"مشروع جديد", export:"تصدير نسخة احتياطية", import:"استيراد نسخة احتياطية",
+  editNote:"تعديل الملصق", newNote:"ملصق جديد", type:"النوع", title:"العنوان", optional:"اختياري", noteLbl:"الملاحظة", notePh:"اكتب ما تشاء…",
+  mdHelp:"نصائح: **عريض**، *مائل*، الأسطر التي تبدأ بـ «- » تصبح قائمة، و«# » يصبح عنوانًا فرعيًا. الروابط التي تبدأ بـ https:// قابلة للنقر.",
+  items:"العناصر", newItemPh:"عنصر جديد ثم Enter", add:"إضافة",
+  front:"السؤال (الوجه)", frontPh:"مثال: ما الصيغة الكيميائية للماء؟", back:"الجواب (الظهر)", backPh:"مثال: H₂O",
+  color:"اللون", tags:"الوسوم", tagsPh:"افصل بفواصل، مثل: مفردات، مراجعة", del:"حذف", dup:"تكرار", done:"تم",
+  colors:{yellow:"أصفر",pink:"وردي",green:"أخضر",blue:"أزرق",orange:"برتقالي",lilac:"ليلكي",white:"أبيض"},
+  noPerm:"لا توجد صلاحية للحفظ", savedPC:"محفوظ على هذا الحاسوب", savedBrowser:"محفوظ في هذا المتصفح فقط", saving:"جارٍ الحفظ…", saved:"تم الحفظ",
+  noConn:"لا يوجد اتصال بالحفظ بعد…", saveUnavail:"الحفظ غير متاح",
+  errAccess:"لا يمكن حفظ هذه اللوحة بصلاحياتك الحالية.", errQuota:"امتلأت مساحة التخزين. احذف ملصقات أو مشاريع قديمة.", errSave:"تعذّر الحفظ الآن. سأحاول مجددًا عند التعديل.",
+  rename:"إعادة تسمية", delProject:"حذف المشروع",
+  nPostits:{zero:"لا ملصقات", one:"ملصق واحد", two:"ملصقان", few:"{n} ملصقات", many:"{n} ملصقًا", other:"{n} ملصق"},
+  confirmDel:"حذف «{name}» و{count}؟", cancel:"إلغاء",
+  drawerDb:"تُحفظ مشاريعك في حسابك وتظهر على الحاسوب والهاتف.",
+  drawerLocal:"كل شيء محفوظ في هذا المتصفح. للانتقال إلى جهاز آخر أو لتجنّب فقدان شيء إذا مسحت بيانات المتصفح، صدّر نسخة احتياطية من حين لآخر.",
+  progress:"{done} من {total}", emptyList:"القائمة فارغة. اضغط لإضافة عناصر.", writeQ:"اكتب سؤالًا.", noAnswer:"(بلا جواب)",
+  right:"أصبت", wrong:"أخطأت", hide:"إخفاء", show:"عرض الجواب", score:"صحيح {r} · خطأ {w}", tapWrite:"اضغط للكتابة.", edit:"تعديل",
+  deleted:"تم حذف الملصق", undo:"تراجع", arranged:"تم ترتيب الملصقات في أعمدة", duplicated:"تم تكرار الملصق", itemDone:"منجز", removeItem:"إزالة العنصر",
+  installingDesk:"جارٍ تثبيت التطبيق على حاسوبك…", installFailDesk:"تعذّر التثبيت الآن. جرّب من قائمة الـ artifact: التثبيت كتطبيق.", installFail:"تعذّر التثبيت الآن.",
+  exported:"تم تصدير النسخة الاحتياطية",
+  nImported:{one:"تم استيراد مشروع واحد", two:"تم استيراد مشروعين", few:"تم استيراد {n} مشاريع", many:"تم استيراد {n} مشروعًا", other:"تم استيراد {n} مشروع"},
+  badBackup:"هذا الملف ليس نسخة احتياطية من لوحة الدراسة.",
+  installingApp:"جارٍ تثبيت لوحة الدراسة…",
+  sample:{ name:"مثال", tag:"مثال", listT:"أهداف هذا الأسبوع", items:["مراجعة ملاحظاتي","حل 10 أسئلة تدريبية","قراءة فصل واحد","النوم جيدًا قبل الامتحان"],
+    howT:"كيف تستخدم اللوحة", howB:"- اسحب الملصق من شريطه العلوي\n- اضغط على الملصق لتعديله\n- استخدم **#الوسوم** للعثور على الأشياء بسرعة\n- صدّر نسخة احتياطية من قائمة المشاريع",
+    q1:"ما فائدة ملصق السؤال؟", a1:"يُخفي الجواب حتى تضغط «عرض الجواب». حدّد إن كنت قد أصبت لتتابع تقدّمك.",
+    q2:"ما الصيغة الكيميائية للماء؟", a2:"H₂O: ذرتا هيدروجين وذرة أكسجين واحدة.",
+    doubtT:"أسئلتي", doubtB:"دوّن ما تخطئ فيه في الامتحانات التجريبية لتراجعه لاحقًا." } },
+
+ru: { _name:"Русский",
+  appName:"Учебная доска", metaDesc:"Доска стикеров для учёбы: заметки, списки и карточки «вопрос–ответ». Работает без интернета и хранит всё на вашем устройстве.",
+  projects:"Проекты", openProjects:"Открыть проекты", renameProject:"Переименовать проект", loading:"Загрузка…",
+  searchPh:"Поиск по доске или #метка", search:"Поиск", support:"Поддержать ☕", supportTitle:"Поддержать Учебную доску",
+  install:"Установить", installTitle:"Установить как приложение на компьютер", arrange:"Упорядочить стикеры", arrangeTitle:"Разложить стикеры по столбцам",
+  language:"Язык", emptyTitle:"Доска пуста", emptyText:"Нажмите «Стикер», чтобы что-нибудь записать.", emptyText2:"На компьютере дважды щёлкните по доске.",
+  welcomeTitle:"Создайте первый проект", welcomeText:"У каждого проекта своя доска. Например, одна для английского сейчас, а другая для математики потом.",
+  welcomePh:"Название проекта, напр.: Математика", create:"Создать", sampleBtn:"Начать с примера доски",
+  zoomOut:"Уменьшить", zoomIn:"Увеличить", zoomReset:"Вернуть 100%",
+  kText:"Заметка", kTextD:"Свободный текст, списки, жирный", kList:"Список", kListD:"Пункты, которые можно отмечать", kCard:"Вопрос", kCardD:"Лицевая и обратная сторона для повторения",
+  fab:"Стикер", close:"Закрыть", newProject:"Новый проект", export:"Экспорт копии", import:"Импорт копии",
+  editNote:"Изменить стикер", newNote:"Новый стикер", type:"Тип", title:"Заголовок", optional:"Необязательно", noteLbl:"Заметка", notePh:"Пишите что угодно…",
+  mdHelp:"Подсказки: **жирный**, *курсив*, строки с «- » в начале становятся списком, «# » — подзаголовком. Ссылки с https:// кликабельны.",
+  items:"Пункты", newItemPh:"Новый пункт и Enter", add:"Добавить",
+  front:"Вопрос (лицевая сторона)", frontPh:"Напр.: Какова химическая формула воды?", back:"Ответ (обратная сторона)", backPh:"Напр.: H₂O",
+  color:"Цвет", tags:"Метки", tagsPh:"Через запятую, напр.: слова, повторить", del:"Удалить", dup:"Дублировать", done:"Готово",
+  colors:{yellow:"Жёлтый",pink:"Розовый",green:"Зелёный",blue:"Голубой",orange:"Оранжевый",lilac:"Сиреневый",white:"Белый"},
+  noPerm:"Нет прав на сохранение", savedPC:"Сохранено на этом компьютере", savedBrowser:"Сохранено только в этом браузере", saving:"Сохранение…", saved:"Сохранено",
+  noConn:"Пока нет связи с хранилищем…", saveUnavail:"Сохранение недоступно",
+  errAccess:"Эту доску нельзя сохранить с вашим доступом.", errQuota:"Место закончилось. Удалите старые стикеры или проекты.", errSave:"Не удалось сохранить. Попробую снова при следующем изменении.",
+  rename:"Переименовать", delProject:"Удалить проект",
+  nPostits:{one:"{n} стикер", few:"{n} стикера", many:"{n} стикеров", other:"{n} стикера"}, confirmDel:"Удалить «{name}» и {count}?", cancel:"Отмена",
+  drawerDb:"Ваши проекты хранятся в аккаунте и доступны на компьютере и телефоне.",
+  drawerLocal:"Всё хранится в этом браузере. Чтобы перенести на другое устройство или ничего не потерять при очистке браузера, иногда экспортируйте копию.",
+  progress:"{done} из {total}", emptyList:"Список пуст. Нажмите, чтобы добавить пункты.", writeQ:"Напишите вопрос.", noAnswer:"(нет ответа)",
+  right:"Верно", wrong:"Ошибся", hide:"Скрыть", show:"Показать ответ", score:"Верно {r} · Ошибок {w}", tapWrite:"Нажмите, чтобы писать.", edit:"Изменить",
+  deleted:"Стикер удалён", undo:"Отменить", arranged:"Стикеры разложены по столбцам", duplicated:"Стикер продублирован", itemDone:"Сделано", removeItem:"Удалить пункт",
+  installingDesk:"Устанавливаю приложение на компьютер…", installFailDesk:"Сейчас установить не удалось. Попробуйте через меню artifact: Установить как приложение.", installFail:"Сейчас установить не удалось.",
+  exported:"Копия экспортирована", nImported:{one:"Импортирован {n} проект", few:"Импортировано {n} проекта", many:"Импортировано {n} проектов", other:"Импортировано {n} проекта"},
+  badBackup:"Этот файл не является копией Учебной доски.", installingApp:"Устанавливаю Учебную доску…",
+  sample:{ name:"Пример", tag:"пример", listT:"Цели на неделю", items:["Повторить конспекты","Решить 10 тренировочных вопросов","Прочитать одну главу","Выспаться перед экзаменом"],
+    howT:"Как пользоваться доской", howB:"- Перетаскивайте стикер за верхнюю полосу\n- Нажмите на стикер, чтобы изменить его\n- Используйте **#метки** для быстрого поиска\n- Экспортируйте копию в меню проектов",
+    q1:"Зачем нужен стикер «Вопрос»?", a1:"Он скрывает ответ, пока вы не нажмёте «Показать ответ». Отмечайте, верно ли ответили, чтобы видеть прогресс.",
+    q2:"Какова химическая формула воды?", a2:"H₂O: два атома водорода и один атом кислорода.",
+    doubtT:"Мои вопросы", doubtB:"Записывайте ошибки из пробных тестов, чтобы повторить их позже." } },
+
+tr: { _name:"Türkçe",
+  appName:"Çalışma Panosu", metaDesc:"Ders çalışmak için yapışkan not panosu: notlar, listeler ve soru-cevap kartları. Çevrimdışı çalışır ve her şeyi cihazına kaydeder.",
+  projects:"Projeler", openProjects:"Projeleri aç", renameProject:"Projeyi yeniden adlandır", loading:"Yükleniyor…",
+  searchPh:"Panoda ara veya #etiket", search:"Ara", support:"Destekle ☕", supportTitle:"Çalışma Panosu'nu destekle",
+  install:"Uygulamayı yükle", installTitle:"Bilgisayara uygulama olarak yükle", arrange:"Notları düzenle", arrangeTitle:"Notları sütunlara diz",
+  language:"Dil", emptyTitle:"Pano boş", emptyText:"Bir şey yazmak için “Not” düğmesine dokun.", emptyText2:"Bilgisayarda panoya çift tıkla.",
+  welcomeTitle:"İlk projeni oluştur", welcomeText:"Her projenin kendi panosu var. Şimdi İngilizce için bir tane, sonra matematik için başka bir tane açabilirsin.",
+  welcomePh:"Proje adı, örn.: Matematik", create:"Oluştur", sampleBtn:"Örnek bir panoyla başla",
+  zoomOut:"Uzaklaştır", zoomIn:"Yakınlaştır", zoomReset:"%100'e dön",
+  kText:"Not", kTextD:"Serbest metin, listeler, kalın", kList:"Liste", kListD:"İşaretlenecek maddeler", kCard:"Soru", kCardD:"Tekrar için ön ve arka yüz",
+  fab:"Not", close:"Kapat", newProject:"Yeni proje", export:"Yedeği dışa aktar", import:"Yedeği içe aktar",
+  editNote:"Notu düzenle", newNote:"Yeni not", type:"Tür", title:"Başlık", optional:"İsteğe bağlı", noteLbl:"Not", notePh:"İstediğini yaz…",
+  mdHelp:"İpuçları: **kalın**, *italik*, “- ” ile başlayan satırlar liste olur, “# ” alt başlık olur. https:// ile başlayan bağlantılar tıklanabilir.",
+  items:"Maddeler", newItemPh:"Yeni madde ve Enter", add:"Ekle",
+  front:"Soru (ön yüz)", frontPh:"Örn.: Suyun kimyasal formülü nedir?", back:"Cevap (arka yüz)", backPh:"Örn.: H₂O",
+  color:"Renk", tags:"Etiketler", tagsPh:"Virgülle ayır, örn.: kelimeler, tekrar", del:"Sil", dup:"Çoğalt", done:"Bitti",
+  colors:{yellow:"Sarı",pink:"Pembe",green:"Yeşil",blue:"Mavi",orange:"Turuncu",lilac:"Leylak",white:"Beyaz"},
+  noPerm:"Kaydetme izni yok", savedPC:"Bu bilgisayara kaydedildi", savedBrowser:"Yalnızca bu tarayıcıya kaydedildi", saving:"Kaydediliyor…", saved:"Kaydedildi",
+  noConn:"Kayıt sistemine henüz bağlanılamadı…", saveUnavail:"Kaydetme kullanılamıyor",
+  errAccess:"Bu pano senin erişiminle kaydedilemiyor.", errQuota:"Depolama alanı doldu. Eski notları veya projeleri sil.", errSave:"Şu an kaydedilemedi. Düzenlediğinde tekrar deneyeceğim.",
+  rename:"Yeniden adlandır", delProject:"Projeyi sil", nPostits:{one:"{n} not", other:"{n} not"}, confirmDel:"“{name}” ve {count} silinsin mi?", cancel:"İptal",
+  drawerDb:"Projelerin hesabına kaydedilir; bilgisayarda ve telefonda görünür.",
+  drawerLocal:"Her şey bu tarayıcıya kaydedilir. Başka cihaza taşımak ya da tarayıcıyı temizlediğinde bir şey kaybetmemek için ara sıra yedek al.",
+  progress:"{total} içinde {done}", emptyList:"Liste boş. Madde eklemek için dokun.", writeQ:"Bir soru yaz.", noAnswer:"(cevap yok)",
+  right:"Bildim", wrong:"Bilemedim", hide:"Gizle", show:"Cevabı göster", score:"Doğru {r} · Yanlış {w}", tapWrite:"Yazmak için dokun.", edit:"Düzenle",
+  deleted:"Not silindi", undo:"Geri al", arranged:"Notlar sütunlara dizildi", duplicated:"Not çoğaltıldı", itemDone:"Tamamlandı", removeItem:"Maddeyi kaldır",
+  installingDesk:"Uygulama bilgisayarına yükleniyor…", installFailDesk:"Şu an yüklenemedi. Artifact menüsünden dene: Uygulama olarak yükle.", installFail:"Şu an yüklenemedi.",
+  exported:"Yedek dışa aktarıldı", nImported:{one:"{n} proje içe aktarıldı", other:"{n} proje içe aktarıldı"}, badBackup:"Bu dosya bir Çalışma Panosu yedeği değil.",
+  installingApp:"Çalışma Panosu yükleniyor…",
+  sample:{ name:"Örnek", tag:"örnek", listT:"Bu haftanın hedefleri", items:["Notlarımı tekrar et","10 deneme sorusu çöz","Bir bölüm oku","Sınavdan önce iyi uyu"],
+    howT:"Pano nasıl kullanılır", howB:"- Notu üst çubuğundan sürükle\n- Düzenlemek için nota dokun\n- Hızlı bulmak için **#etiketler** kullan\n- Proje menüsünden yedek al",
+    q1:"Soru notu ne işe yarar?", a1:"“Cevabı göster”e dokunana kadar cevabı gizler. İlerlemeni görmek için bilip bilmediğini işaretle.",
+    q2:"Suyun kimyasal formülü nedir?", a2:"H₂O: iki hidrojen ve bir oksijen atomu.",
+    doubtT:"Sorularım", doubtB:"Deneme sınavlarında yanlış yaptıklarını yaz, sonra tekrar et." } },
+
+hi: { _name:"हिन्दी",
+  appName:"स्टडी बोर्ड", metaDesc:"पढ़ाई के लिए स्टिकी नोट बोर्ड: नोट्स, सूचियाँ और सवाल-जवाब कार्ड। बिना इंटरनेट के चलता है और सब कुछ आपके डिवाइस पर सहेजता है।",
+  projects:"प्रोजेक्ट", openProjects:"प्रोजेक्ट खोलें", renameProject:"प्रोजेक्ट का नाम बदलें", loading:"लोड हो रहा है…",
+  searchPh:"बोर्ड में खोजें या #टैग", search:"खोजें", support:"सहयोग करें ☕", supportTitle:"स्टडी बोर्ड का सहयोग करें",
+  install:"ऐप इंस्टॉल करें", installTitle:"कंप्यूटर पर ऐप की तरह इंस्टॉल करें", arrange:"नोट्स व्यवस्थित करें", arrangeTitle:"नोट्स को कॉलम में लगाएँ",
+  language:"भाषा", emptyTitle:"बोर्ड खाली है", emptyText:"कुछ लिखने के लिए “नोट” पर टैप करें।", emptyText2:"कंप्यूटर पर, बोर्ड पर डबल-क्लिक करें।",
+  welcomeTitle:"अपना पहला प्रोजेक्ट बनाएँ", welcomeText:"हर प्रोजेक्ट का अपना बोर्ड होता है। अभी अंग्रेज़ी के लिए एक और बाद में गणित के लिए दूसरा बना सकते हैं।",
+  welcomePh:"प्रोजेक्ट का नाम, जैसे: गणित", create:"बनाएँ", sampleBtn:"एक उदाहरण बोर्ड से शुरू करें",
+  zoomOut:"छोटा करें", zoomIn:"बड़ा करें", zoomReset:"100% पर लौटें",
+  kText:"नोट", kTextD:"मुक्त टेक्स्ट, सूचियाँ, बोल्ड", kList:"सूची", kListD:"पूरे होने पर टिक करने वाले आइटम", kCard:"सवाल", kCardD:"दोहराने के लिए आगे और पीछे",
+  fab:"नोट", close:"बंद करें", newProject:"नया प्रोजेक्ट", export:"बैकअप निर्यात करें", import:"बैकअप आयात करें",
+  editNote:"नोट संपादित करें", newNote:"नया नोट", type:"प्रकार", title:"शीर्षक", optional:"वैकल्पिक", noteLbl:"नोट", notePh:"जो चाहें लिखें…",
+  mdHelp:"सुझाव: **बोल्ड**, *इटैलिक*, “- ” से शुरू होने वाली पंक्तियाँ सूची बनती हैं, “# ” उपशीर्षक बनता है। https:// वाले लिंक क्लिक किए जा सकते हैं।",
+  items:"आइटम", newItemPh:"नया आइटम और Enter", add:"जोड़ें",
+  front:"सवाल (आगे)", frontPh:"जैसे: पानी का रासायनिक सूत्र क्या है?", back:"जवाब (पीछे)", backPh:"जैसे: H₂O",
+  color:"रंग", tags:"टैग", tagsPh:"कॉमा से अलग करें, जैसे: शब्दावली, दोहराना", del:"हटाएँ", dup:"कॉपी बनाएँ", done:"हो गया",
+  colors:{yellow:"पीला",pink:"गुलाबी",green:"हरा",blue:"नीला",orange:"नारंगी",lilac:"बैंगनी",white:"सफ़ेद"},
+  noPerm:"सहेजने की अनुमति नहीं", savedPC:"इस कंप्यूटर पर सहेजा गया", savedBrowser:"सिर्फ़ इस ब्राउज़र में सहेजा गया", saving:"सहेजा जा रहा है…", saved:"सहेजा गया",
+  noConn:"सहेजने की सेवा से अभी कनेक्शन नहीं…", saveUnavail:"सहेजना उपलब्ध नहीं",
+  errAccess:"आपकी पहुँच से यह बोर्ड सहेजा नहीं जा सकता।", errQuota:"स्टोरेज भर गया है। पुराने नोट या प्रोजेक्ट हटाएँ।", errSave:"अभी सहेज नहीं सका। आपके अगले बदलाव पर फिर कोशिश करूँगा।",
+  rename:"नाम बदलें", delProject:"प्रोजेक्ट हटाएँ", nPostits:{one:"{n} नोट", other:"{n} नोट"}, confirmDel:"“{name}” और {count} हटाएँ?", cancel:"रद्द करें",
+  drawerDb:"आपके प्रोजेक्ट आपके खाते में सहेजे जाते हैं और कंप्यूटर व फ़ोन दोनों पर दिखते हैं।",
+  drawerLocal:"सब कुछ इसी ब्राउज़र में सहेजा जाता है। दूसरे डिवाइस पर ले जाने या ब्राउज़र साफ़ करने पर कुछ न खोने के लिए, समय-समय पर बैकअप निर्यात करें।",
+  progress:"{total} में से {done}", emptyList:"सूची खाली है। आइटम जोड़ने के लिए टैप करें।", writeQ:"एक सवाल लिखें।", noAnswer:"(कोई जवाब नहीं)",
+  right:"सही", wrong:"गलत", hide:"छिपाएँ", show:"जवाब देखें", score:"सही {r} · गलत {w}", tapWrite:"लिखने के लिए टैप करें।", edit:"संपादित करें",
+  deleted:"नोट हटाया गया", undo:"वापस लें", arranged:"नोट्स कॉलम में लगाए गए", duplicated:"नोट की कॉपी बनी", itemDone:"पूरा", removeItem:"आइटम हटाएँ",
+  installingDesk:"आपके कंप्यूटर पर ऐप इंस्टॉल हो रहा है…", installFailDesk:"अभी इंस्टॉल नहीं हो सका। artifact मेनू से कोशिश करें: ऐप की तरह इंस्टॉल करें।", installFail:"अभी इंस्टॉल नहीं हो सका।",
+  exported:"बैकअप निर्यात हुआ", nImported:{one:"{n} प्रोजेक्ट आयात हुआ", other:"{n} प्रोजेक्ट आयात हुए"}, badBackup:"यह फ़ाइल स्टडी बोर्ड का बैकअप नहीं है।",
+  installingApp:"स्टडी बोर्ड इंस्टॉल हो रहा है…",
+  sample:{ name:"उदाहरण", tag:"उदाहरण", listT:"इस हफ़्ते के लक्ष्य", items:["अपने नोट्स दोहराना","10 अभ्यास सवाल करना","एक अध्याय पढ़ना","परीक्षा से पहले अच्छी नींद"],
+    howT:"बोर्ड का उपयोग कैसे करें", howB:"- नोट को उसकी ऊपरी पट्टी से खींचें\n- संपादित करने के लिए नोट पर टैप करें\n- जल्दी ढूँढने के लिए **#टैग** लगाएँ\n- प्रोजेक्ट मेनू से बैकअप निर्यात करें",
+    q1:"सवाल वाला नोट क्या करता है?", a1:"यह जवाब तब तक छिपाता है जब तक आप “जवाब देखें” पर टैप न करें। अपनी प्रगति देखने के लिए सही या गलत चुनें।",
+    q2:"पानी का रासायनिक सूत्र क्या है?", a2:"H₂O: हाइड्रोजन के दो और ऑक्सीजन का एक परमाणु।",
+    doubtT:"मेरे सवाल", doubtB:"मॉक टेस्ट में जो गलत हुआ उसे लिख लें, ताकि बाद में दोहरा सकें।" } },
+
+zh: { _name:"中文",
+  appName:"学习墙", metaDesc:"用来学习的便利贴墙：笔记、清单和问答卡片。可离线使用，所有内容都保存在你的设备上。",
+  projects:"项目", openProjects:"打开项目", renameProject:"重命名项目", loading:"加载中…",
+  searchPh:"搜索或 #标签", search:"搜索", support:"支持 ☕", supportTitle:"支持学习墙",
+  install:"安装应用", installTitle:"作为应用安装到电脑", arrange:"整理便利贴", arrangeTitle:"按列整理便利贴",
+  language:"语言", emptyTitle:"墙上还没有内容", emptyText:"点“便利贴”记点东西。", emptyText2:"在电脑上，双击墙面即可。",
+  welcomeTitle:"创建你的第一个项目", welcomeText:"每个项目都有自己的墙。比如现在建一个学英语，以后再建一个学数学。",
+  welcomePh:"项目名称，例如：数学", create:"创建", sampleBtn:"从示例墙开始",
+  zoomOut:"缩小", zoomIn:"放大", zoomReset:"恢复 100%",
+  kText:"笔记", kTextD:"自由文本、列表、粗体", kList:"清单", kListD:"可勾选完成的事项", kCard:"问题", kCardD:"正反两面，用来复习",
+  fab:"便利贴", close:"关闭", newProject:"新项目", export:"导出备份", import:"导入备份",
+  editNote:"编辑便利贴", newNote:"新便利贴", type:"类型", title:"标题", optional:"可选", noteLbl:"内容", notePh:"随便写点什么…",
+  mdHelp:"提示：**粗体**、*斜体*，以“- ”开头的行会变成列表，“# ”变成小标题。https:// 链接可点击。",
+  items:"事项", newItemPh:"新事项，按回车", add:"添加",
+  front:"问题（正面）", frontPh:"例如：水的化学式是什么？", back:"答案（背面）", backPh:"例如：H₂O",
+  color:"颜色", tags:"标签", tagsPh:"用逗号分隔，例如：单词, 复习", del:"删除", dup:"复制", done:"完成",
+  colors:{yellow:"黄色",pink:"粉色",green:"绿色",blue:"蓝色",orange:"橙色",lilac:"淡紫",white:"白色"},
+  noPerm:"没有保存权限", savedPC:"已保存在这台电脑", savedBrowser:"仅保存在此浏览器", saving:"保存中…", saved:"已保存",
+  noConn:"暂时无法连接存储…", saveUnavail:"无法保存",
+  errAccess:"以你的权限无法保存这面墙。", errQuota:"存储空间已满。请删除旧的便利贴或项目。", errSave:"暂时无法保存。下次编辑时会再试。",
+  rename:"重命名", delProject:"删除项目", nPostits:{other:"{n} 张便利贴"}, confirmDel:"删除“{name}”及其 {count}？", cancel:"取消",
+  drawerDb:"你的项目保存在账户中，电脑和手机上都能看到。",
+  drawerLocal:"所有内容都保存在此浏览器中。若要换设备，或避免清理浏览器时丢失，请不时导出备份。",
+  progress:"{done} / {total}", emptyList:"清单是空的。点击添加事项。", writeQ:"写一个问题。", noAnswer:"（没有答案）",
+  right:"答对了", wrong:"答错了", hide:"隐藏", show:"查看答案", score:"答对 {r} · 答错 {w}", tapWrite:"点击开始书写。", edit:"编辑",
+  deleted:"便利贴已删除", undo:"撤销", arranged:"便利贴已按列整理", duplicated:"便利贴已复制", itemDone:"已完成", removeItem:"移除事项",
+  installingDesk:"正在把应用安装到你的电脑…", installFailDesk:"暂时无法安装。请从 artifact 菜单尝试：安装为应用。", installFail:"暂时无法安装。",
+  exported:"备份已导出", nImported:{other:"已导入 {n} 个项目"}, badBackup:"这个文件不是学习墙的备份。",
+  installingApp:"正在安装学习墙…",
+  sample:{ name:"示例", tag:"示例", listT:"本周目标", items:["复习笔记","做 10 道练习题","读一章","考试前睡个好觉"],
+    howT:"如何使用这面墙", howB:"- 拖动便利贴顶部的横条来移动\n- 点击便利贴进行编辑\n- 用 **#标签** 快速查找\n- 在项目菜单中导出备份",
+    q1:"“问题”便利贴有什么用？", a1:"它会隐藏答案，直到你点“查看答案”。标记答对还是答错，跟踪自己的进度。",
+    q2:"水的化学式是什么？", a2:"H₂O：两个氢原子和一个氧原子。",
+    doubtT:"我的疑问", doubtB:"把模拟考试里做错的题记下来，之后复习。" } },
+
+ja: { _name:"日本語",
+  appName:"学習ボード", metaDesc:"勉強用の付箋ボード：メモ、チェックリスト、一問一答カード。オフラインで動き、すべてを端末に保存します。",
+  projects:"プロジェクト", openProjects:"プロジェクトを開く", renameProject:"プロジェクト名を変更", loading:"読み込み中…",
+  searchPh:"ボード内を検索 または #タグ", search:"検索", support:"応援する ☕", supportTitle:"学習ボードを応援する",
+  install:"アプリをインストール", installTitle:"パソコンにアプリとしてインストール", arrange:"付箋を整理", arrangeTitle:"付箋を列に並べる",
+  language:"言語", emptyTitle:"ボードは空です", emptyText:"「付箋」をタップしてメモしましょう。", emptyText2:"パソコンではボードをダブルクリック。",
+  welcomeTitle:"最初のプロジェクトを作成", welcomeText:"プロジェクトごとに専用のボードがあります。今は英語用、あとで数学用、のように使えます。",
+  welcomePh:"プロジェクト名（例：数学）", create:"作成", sampleBtn:"サンプルのボードで始める",
+  zoomOut:"縮小", zoomIn:"拡大", zoomReset:"100%に戻す",
+  kText:"メモ", kTextD:"自由なテキスト、リスト、太字", kList:"リスト", kListD:"チェックできる項目", kCard:"問題", kCardD:"表と裏で復習",
+  fab:"付箋", close:"閉じる", newProject:"新しいプロジェクト", export:"バックアップを書き出す", import:"バックアップを読み込む",
+  editNote:"付箋を編集", newNote:"新しい付箋", type:"種類", title:"タイトル", optional:"任意", noteLbl:"メモ", notePh:"自由に書いてください…",
+  mdHelp:"ヒント：**太字**、*斜体*、「- 」で始まる行はリストに、「# 」は小見出しになります。https:// のリンクはクリックできます。",
+  items:"項目", newItemPh:"新しい項目を入力して Enter", add:"追加",
+  front:"問題（表）", frontPh:"例：水の化学式は？", back:"答え（裏）", backPh:"例：H₂O",
+  color:"色", tags:"タグ", tagsPh:"カンマ区切り（例：単語, 復習）", del:"削除", dup:"複製", done:"完了",
+  colors:{yellow:"黄",pink:"ピンク",green:"緑",blue:"青",orange:"オレンジ",lilac:"ライラック",white:"白"},
+  noPerm:"保存する権限がありません", savedPC:"このパソコンに保存済み", savedBrowser:"このブラウザにのみ保存", saving:"保存中…", saved:"保存済み",
+  noConn:"まだ保存先に接続できません…", saveUnavail:"保存できません",
+  errAccess:"あなたの権限ではこのボードを保存できません。", errQuota:"保存容量がいっぱいです。古い付箋やプロジェクトを削除してください。", errSave:"今は保存できませんでした。次の編集時にもう一度試します。",
+  rename:"名前を変更", delProject:"プロジェクトを削除", nPostits:{other:"付箋 {n} 枚"}, confirmDel:"「{name}」と{count}を削除しますか？", cancel:"キャンセル",
+  drawerDb:"プロジェクトはアカウントに保存され、パソコンとスマホの両方で見られます。",
+  drawerLocal:"すべてこのブラウザに保存されます。別の端末に移すときや、ブラウザのデータを消しても失わないように、ときどきバックアップを書き出してください。",
+  progress:"{total} 件中 {done} 件", emptyList:"リストは空です。タップして項目を追加。", writeQ:"問題を書いてください。", noAnswer:"（答えなし）",
+  right:"正解", wrong:"不正解", hide:"隠す", show:"答えを見る", score:"正解 {r} · 不正解 {w}", tapWrite:"タップして書く。", edit:"編集",
+  deleted:"付箋を削除しました", undo:"元に戻す", arranged:"付箋を列に並べました", duplicated:"付箋を複製しました", itemDone:"完了", removeItem:"項目を削除",
+  installingDesk:"パソコンにアプリをインストールしています…", installFailDesk:"今はインストールできません。artifact のメニューから「アプリとしてインストール」をお試しください。", installFail:"今はインストールできません。",
+  exported:"バックアップを書き出しました", nImported:{other:"{n} 件のプロジェクトを読み込みました"}, badBackup:"このファイルは学習ボードのバックアップではありません。",
+  installingApp:"学習ボードをインストールしています…",
+  sample:{ name:"サンプル", tag:"サンプル", listT:"今週の目標", items:["ノートを見直す","練習問題を10問解く","1章読む","試験の前はよく眠る"],
+    howT:"ボードの使い方", howB:"- 付箋は上のバーをドラッグして移動\n- 付箋をタップして編集\n- **#タグ** ですばやく検索\n- プロジェクトメニューからバックアップを書き出す",
+    q1:"「問題」付箋は何をするもの？", a1:"「答えを見る」をタップするまで答えを隠します。正解か不正解かを記録して進み具合を確認できます。",
+    q2:"水の化学式は？", a2:"H₂O：水素原子2個と酸素原子1個。",
+    doubtT:"わからないこと", doubtB:"模擬試験で間違えたところを書いて、あとで復習しましょう。" } },
+};
+</script>
+<script>
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
 const COLORS = ["yellow","pink","green","blue","orange","lilac","white"];
-const COLOR_NAMES = {yellow:"Amarelo",pink:"Rosa",green:"Verde",blue:"Azul",orange:"Laranja",lilac:"Lilás",white:"Branco"};
-const KIND = {text:"Nota", list:"Lista", card:"Pergunta"};
+
+/* ---------- idioma ---------- */
+// Abre no idioma do aparelho (navigator.languages). Se o usuário escolher outro no seletor, fica salvo.
+const L = MURAL_LANGS, LANG_KEY = "mural-estudos-lang";
+function detectLang(){
+  const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  for (const tag of list){ const base = String(tag).toLowerCase().split(/[-_]/)[0]; if (L[base]) return base; }
+  return "en";
+}
+let lang = (() => { let s = null; try { s = localStorage.getItem(LANG_KEY); } catch {} return s && L[s] ? s : detectLang(); })();
+function fill(s, vars){ return vars ? String(s).replace(/\{(\w+)\}/g, (m,k) => k in vars ? vars[k] : m) : s; }
+function t(key, vars){ const s = L[lang][key] ?? L.en[key] ?? L.pt[key] ?? key; return fill(s, vars); }
+let plural = null;
+function tn(key, n){
+  const o = L[lang][key] || L.en[key];
+  try { plural = plural && plural.resolvedOptions().locale.startsWith(lang) ? plural : new Intl.PluralRules(lang); } catch { plural = null; }
+  const cat = plural ? plural.select(n) : (n === 1 ? "one" : "other");
+  return fill(o[cat] ?? o.other ?? o.one, { n });
+}
+const colorName = c => (L[lang].colors || L.en.colors)[c];
+const kindName = k => t({text:"kText", list:"kList", card:"kCard"}[k] || "kText");
+function applyLang(){
+  const root = document.documentElement;
+  root.lang = lang; root.dir = L[lang]._dir || "ltr";
+  document.title = t("appName");
+  document.querySelector('meta[name="description"]')?.setAttribute("content", t("metaDesc"));
+  for (const el of document.querySelectorAll("[data-i]")) el.textContent = t(el.dataset.i);
+  for (const el of document.querySelectorAll("[data-i-ph]")) el.placeholder = t(el.dataset.iPh);
+  for (const el of document.querySelectorAll("[data-i-title]")) el.title = t(el.dataset.iTitle);
+  for (const el of document.querySelectorAll("[data-i-aria]")) el.setAttribute("aria-label", t(el.dataset.iAria));
+  $("langCode").textContent = lang.toUpperCase();
+  $("langSelect").value = lang;
+}
+function initLangSelect(){
+  const sel = $("langSelect");
+  for (const [code, d] of Object.entries(L)){ const o = document.createElement("option"); o.value = code; o.textContent = d._name; o.lang = code; sel.appendChild(o); }
+  sel.onchange = () => {
+    lang = sel.value; try { localStorage.setItem(LANG_KEY, lang); } catch {}
+    applyLang(); render();
+    if (!$("modal").hidden && edNote()){ $("sheetTitle").textContent = t(state.editingIsNew ? "newNote" : "editNote"); $("edDelete").textContent = t("del"); renderSwatches(); renderItems(); }
+  };
+}
 const LOCAL_KEY = "mural-estudos-v1";
 const PREF_KEY = "mural-estudos-prefs";
 const BASE_W = 2400, BASE_H = 1600;
@@ -343,10 +825,10 @@ let readOnly = false;
 
 function setStatus(txt, warn){ const el = $("status"); el.textContent = txt; el.classList.toggle("warn", !!warn); }
 function refreshStatus(){
-  if (readOnly) return setStatus("Sem permissão para salvar", true);
-  if (state.mode === "local") return setStatus(location.protocol === "file:" ? "Salvo neste computador" : "Salvo só neste navegador");
+  if (readOnly) return setStatus(t("noPerm"), true);
+  if (state.mode === "local") return setStatus(t(location.protocol === "file:" ? "savedPC" : "savedBrowser"));
   if (state.mode === "loading") return;
-  setStatus(dirty.size || inflight.size ? "Salvando…" : "Salvo");
+  setStatus(t(dirty.size || inflight.size ? "saving" : "saved"));
 }
 
 function persist(id){
@@ -381,10 +863,10 @@ async function removeBoardDoc(id){
 }
 function handleWriteError(e, id){
   const code = e && e.code;
-  if (code === "invalid_argument" || code === "not_granted" || code === "revoked"){ readOnly = true; toast("Este quadro não pode ser salvo com o seu acesso."); }
-  else if (code === "quota_exceeded"){ toast("O espaço de armazenamento acabou. Apague post-its ou projetos antigos."); }
+  if (code === "invalid_argument" || code === "not_granted" || code === "revoked"){ readOnly = true; toast(t("errAccess")); }
+  else if (code === "quota_exceeded"){ toast(t("errQuota")); }
   else if (code === "unavailable" || code === "resource_exhausted"){ dirty.add(id); clearTimeout(timers.get(id)); timers.set(id, setTimeout(() => flush(id), 1500 + Math.random()*1500)); }
-  else toast("Não consegui salvar agora. Vou tentar de novo quando você editar.");
+  else toast(t("errSave"));
   refreshStatus();
 }
 
@@ -400,7 +882,7 @@ async function initStore(){
   col = db.collection("data/users/" + userId);
   state.mode = "db";
   let first = true;
-  const t = setTimeout(() => { if (first){ setStatus("Sem conexão com o salvamento ainda…", true); if (!state.boards.size) render(); } }, 10000);
+  const t = setTimeout(() => { if (first){ setStatus(t("noConn"), true); if (!state.boards.size) render(); } }, 10000);
   col.onSnapshot(snap => {
     let changed = false;
     for (const ch of snap.docChanges()){
@@ -416,7 +898,7 @@ async function initStore(){
     if (changed || state.current === null) onBoardsChanged();
   }, err => {
     clearTimeout(t);
-    setStatus("Salvamento indisponível", true);
+    setStatus(t("saveUnavail"), true);
     if (!state.boards.size) render();
   });
 }
@@ -443,7 +925,7 @@ function createBoard(name, notes){
   const id = "b_" + uid();
   const used = new Set([...state.boards.values()].map(b => b.color));
   const color = COLORS.find(c => !used.has(c)) || COLORS[state.boards.size % COLORS.length];
-  state.boards.set(id, { name: name.trim() || "Novo projeto", color, createdAt: Date.now(), updatedAt: Date.now(), z: notes ? notes.length : 0, notes: notes || [] });
+  state.boards.set(id, { name: name.trim() || t("newProject"), color, createdAt: Date.now(), updatedAt: Date.now(), z: notes ? notes.length : 0, notes: notes || [] });
   switchBoard(id);
   persist(id);
   return id;
@@ -461,9 +943,9 @@ function renderDrawer(){
     const row = document.createElement("div");
     row.className = "brow" + (id === state.current ? " cur" : "");
     const n = b.notes.length;
-    row.innerHTML = `<button class="go"><span class="sw c-${esc(b.color||"yellow")}"></span><span class="meta"><span class="nm"></span><span class="ct">${n} ${n===1?"post-it":"post-its"}</span></span></button>
-      <button class="ibtn" data-act="ren" aria-label="Renomear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
-      <button class="ibtn" data-act="del" aria-label="Apagar projeto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>`;
+    row.innerHTML = `<button class="go"><span class="sw c-${esc(b.color||"yellow")}"></span><span class="meta"><span class="nm"></span><span class="ct">${esc(tn("nPostits", n))}</span></span></button>
+      <button class="ibtn" data-act="ren" aria-label="${esc(t("rename"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
+      <button class="ibtn" data-act="del" aria-label="${esc(t("delProject"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>`;
     row.querySelector(".nm").textContent = b.name;
     row.querySelector(".go").onclick = () => { switchBoard(id); closeDrawer(); };
     row.querySelector('[data-act=ren]').onclick = () => {
@@ -478,7 +960,7 @@ function renderDrawer(){
     list.appendChild(row);
     if (confirmDel === id){
       const c = document.createElement("div"); c.className = "confirm";
-      c.innerHTML = `<span>Apagar “<b></b>” e ${n} ${n===1?"post-it":"post-its"}?</span><button class="btn sm danger solid">Apagar</button><button class="btn sm">Cancelar</button>`;
+      c.innerHTML = `<span>${esc(t("confirmDel", { count: tn("nPostits", n) })).replace("{name}", "<b></b>")}</span><button class="btn sm danger solid">${esc(t("del"))}</button><button class="btn sm">${esc(t("cancel"))}</button>`;
       c.querySelector("b").textContent = b.name;
       const [yes, no] = c.querySelectorAll("button");
       yes.onclick = () => { confirmDel = null; state.boards.delete(id); dirty.delete(id); clearTimeout(timers.get(id)); removeBoardDoc(id); if (state.current === id) state.current = null; onBoardsChanged(); };
@@ -487,8 +969,8 @@ function renderDrawer(){
     }
   }
   $("drawerFoot").textContent = state.mode === "db"
-    ? "Seus projetos ficam salvos na sua conta e aparecem no computador e no celular."
-    : state.mode === "local" ? "Tudo fica salvo neste navegador. Para levar para outro aparelho ou não perder nada se limpar o navegador, exporte um backup de vez em quando." : "";
+    ? t("drawerDb")
+    : state.mode === "local" ? t("drawerLocal") : "";
 }
 function openDrawer(){ renderDrawer(); $("drawer").classList.add("open"); $("scrim").hidden = false; }
 function closeDrawer(){ $("drawer").classList.remove("open"); $("scrim").hidden = true; confirmDel = null; }
@@ -552,25 +1034,24 @@ function noteHTML(n){
   if (n.type === "list"){
     const items = n.items || []; const done = items.filter(i=>i.done).length;
     if (items.length){
-      body += `<div class="progress" title="${done} de ${items.length}"><i style="width:${(done/items.length*100).toFixed(0)}%"></i></div><ul class="checks">` +
+      body += `<div class="progress" title="${esc(t("progress", { done, total: items.length }))}"><i style="width:${(done/items.length*100).toFixed(0)}%"></i></div><ul class="checks">` +
         items.map(i => `<li class="${i.done?"done":""}"><label><input type="checkbox" data-item="${esc(i.id)}" ${i.done?"checked":""}><span>${esc(i.t)}</span></label></li>`).join("") + "</ul>";
-    } else body += `<div class="note-empty">Lista vazia. Toque para adicionar itens.</div>`;
+    } else body += `<div class="note-empty">${esc(t("emptyList"))}</div>`;
   } else if (n.type === "card"){
-    body += `<div class="card-q">${esc(n.front || "")}</div>` || "";
-    if (!n.front) body = body.replace('<div class="card-q"></div>', '<div class="note-empty">Escreva uma pergunta.</div>');
+    body += n.front ? `<div class="card-q">${esc(n.front)}</div>` : `<div class="note-empty">${esc(t("writeQ"))}</div>`;
     if (n.flipped){
-      body += `<div class="card-a">${esc(n.back || "(sem resposta)")}</div>
-        <div class="card-actions"><button class="pill" data-card="right">Acertei</button><button class="pill" data-card="wrong">Errei</button><button class="pill" data-card="hide">Esconder</button></div>`;
+      body += `<div class="card-a">${esc(n.back || t("noAnswer"))}</div>
+        <div class="card-actions"><button class="pill" data-card="right">${esc(t("right"))}</button><button class="pill" data-card="wrong">${esc(t("wrong"))}</button><button class="pill" data-card="hide">${esc(t("hide"))}</button></div>`;
     } else {
-      body += `<div class="card-actions"><button class="pill" data-card="show">Ver resposta</button></div>`;
+      body += `<div class="card-actions"><button class="pill" data-card="show">${esc(t("show"))}</button></div>`;
     }
-    if (n.right || n.wrong) body += `<div class="score">Acertos ${n.right||0} · Erros ${n.wrong||0}</div>`;
+    if (n.right || n.wrong) body += `<div class="score">${esc(t("score", { r: n.right||0, w: n.wrong||0 }))}</div>`;
   } else {
     const h = md(n.body || "");
-    body += h || (n.title ? "" : `<div class="note-empty">Toque para escrever.</div>`);
+    body += h || (n.title ? "" : `<div class="note-empty">${esc(t("tapWrite"))}</div>`);
   }
   const tags = (n.tags||[]).length ? `<div class="tags">${n.tags.map(t => `<button class="tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>` : "";
-  return `<div class="note-head">${GRIP}<span class="kind">${KIND[n.type]||"Nota"}</span><button class="nbtn" data-edit aria-label="Editar">${DOTS}</button></div>
+  return `<div class="note-head">${GRIP}<span class="kind">${esc(kindName(n.type))}</span><button class="nbtn" data-edit aria-label="${esc(t("edit"))}">${DOTS}</button></div>
     <div class="note-body">${body}</div>${tags}<div class="resize" aria-hidden="true"></div>`;
 }
 function renderNote(n){
@@ -587,7 +1068,7 @@ function render(){
   const has = !!b;
   $("welcome").hidden = has || state.mode === "loading";
   $("zoomBar").hidden = !has; $("fabWrap").hidden = !has; $("btnArrange").hidden = !has;
-  $("boardTitle").textContent = has ? b.name : "Mural de Estudos";
+  $("boardTitle").textContent = has ? b.name : t("appName");
   $("canvas").textContent = "";
   if (has){
     for (const n of b.notes) renderNote(n);
@@ -626,7 +1107,7 @@ function deleteNote(id, silent){
   $("canvas").querySelector(`[data-id="${CSS.escape(id)}"]`)?.remove();
   $("hint").hidden = b.notes.length > 0;
   persist(state.current);
-  if (!silent){ lastDeleted = { board: state.current, note: n }; toast("Post-it apagado", "Desfazer", () => {
+  if (!silent){ lastDeleted = { board: state.current, note: n }; toast(t("deleted"), t("undo"), () => {
     const bb = state.boards.get(lastDeleted.board); if (!bb) return;
     bb.notes.push(lastDeleted.note); persist(lastDeleted.board); if (lastDeleted.board === state.current) render(); }); }
 }
@@ -743,7 +1224,7 @@ function arrange(){
     heights[ci] += n.h + gap;
   }
   persist(state.current); render(); scroller.scrollTo({ left:0, top:0, behavior:"smooth" });
-  toast("Post-its organizados em colunas");
+  toast(t("arranged"));
 }
 
 /* ---------- busca ---------- */
@@ -770,11 +1251,11 @@ function openEditor(id, isNew){
   state.editing = id; state.editingIsNew = isNew;
   const n = edNote(); if (!n) return;
   bringFront(n); rerenderNote(id);
-  $("sheetTitle").textContent = isNew ? "Novo post-it" : "Editar post-it";
+  $("sheetTitle").textContent = t(isNew ? "newNote" : "editNote");
   $("edTitle").value = n.title || ""; $("edBody").value = n.body || "";
   $("edFront").value = n.front || ""; $("edBack").value = n.back || "";
   $("edTags").value = (n.tags||[]).join(", ");
-  $("delZone").innerHTML = '<button class="btn danger" id="edDelete" type="button">Apagar</button>';
+  $("delZone").innerHTML = '<button class="btn danger" id="edDelete" type="button"></button>'; $("edDelete").textContent = t("del");
   $("edDelete").onclick = () => { const nid = state.editing; closeEditor(true); deleteNote(nid); };
   syncEditorType(); renderItems(); renderSwatches();
   $("modal").hidden = false;
@@ -801,7 +1282,7 @@ function renderSwatches(){
   const n = edNote(), box = $("edColors"); box.textContent = "";
   for (const c of COLORS){
     const b = document.createElement("button"); b.type = "button"; b.className = `c-${c}` + (n.color === c ? " on" : "");
-    b.title = COLOR_NAMES[c]; b.setAttribute("aria-label", COLOR_NAMES[c]);
+    b.title = colorName(c); b.setAttribute("aria-label", colorName(c));
     b.onclick = () => { n.color = c; changed(); renderSwatches(); };
     box.appendChild(b);
   }
@@ -810,7 +1291,7 @@ function renderItems(){
   const n = edNote(), box = $("edItems"); box.textContent = "";
   (n.items||[]).forEach((it, idx) => {
     const row = document.createElement("div"); row.className = "item";
-    row.innerHTML = `<input type="checkbox" ${it.done?"checked":""} aria-label="Feito"><input class="field" maxlength="300"><button class="ibtn" type="button" aria-label="Remover item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+    row.innerHTML = `<input type="checkbox" ${it.done?"checked":""} aria-label="${esc(t("itemDone"))}"><input class="field" maxlength="300"><button class="ibtn" type="button" aria-label="${esc(t("removeItem"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
     const [cb, inp, rm] = row.children;
     inp.value = it.t;
     cb.onchange = () => { it.done = cb.checked; changed(); };
@@ -851,7 +1332,7 @@ $("modal").addEventListener("pointerdown", e => { if (e.target === $("modal")) c
 $("edDup").onclick = () => {
   const n = edNote(); const b = cur(); if (!n) return;
   const c = clone(n); c.id = "n_" + uid(); c.x += 24; c.y += 24; c.z = ++b.z; c.created = Date.now();
-  b.notes.push(c); renderNote(c); persist(state.current); closeEditor(); toast("Post-it duplicado");
+  b.notes.push(c); renderNote(c); persist(state.current); closeEditor(); toast(t("duplicated"));
 };
 
 /* ---------- aviso ---------- */
@@ -868,7 +1349,7 @@ $("btnCloseDrawer").onclick = closeDrawer;
 $("scrim").onclick = closeDrawer;
 $("newBoardForm").onsubmit = e => { e.preventDefault(); const v = $("newBoardName").value.trim(); if (!v) { $("newBoardName").focus(); return; } $("newBoardName").value = ""; createBoard(v); closeDrawer(); };
 $("welcomeForm").onsubmit = e => { e.preventDefault(); const v = $("welcomeName").value.trim(); if (!v){ $("welcomeName").focus(); return; } createBoard(v); };
-$("btnSample").onclick = () => createBoard("CNH", sampleNotes());
+$("btnSample").onclick = () => lang === "pt" ? createBoard("CNH", sampleNotes()) : createBoard((L[lang].sample || L.en.sample).name, genericSample());
 $("boardTitle").onclick = () => {
   const b = cur(); if (!b) { openDrawer(); return; }
   const btn = $("boardTitle"); const inp = document.createElement("input");
@@ -910,6 +1391,19 @@ function sampleNotes(){
   ];
 }
 
+/* quadro de exemplo nos outros idiomas (a CNH só faz sentido no Brasil) */
+function genericSample(){
+  const s = L[lang].sample || L.en.sample;
+  let z = 0; const mk = (o) => Object.assign({ id:"n_"+uid(), title:"", body:"", items:[], front:"", back:"", tags:[s.tag], z:++z, created:Date.now() }, o);
+  return [
+    mk({ type:"list", color:"green", x:40, y:40, w:250, h:250, title:s.listT, items:s.items.map(t => ({ id: uid().slice(0,8), t, done:false })) }),
+    mk({ type:"text", color:"yellow", x:320, y:40, w:260, h:250, title:s.howT, body:s.howB }),
+    mk({ type:"card", color:"blue", x:610, y:40, w:250, h:270, front:s.q1, back:s.a1 }),
+    mk({ type:"card", color:"pink", x:610, y:340, w:250, h:200, front:s.q2, back:s.a2 }),
+    mk({ type:"text", color:"orange", x:40, y:320, w:250, h:200, title:s.doubtT, body:s.doubtB }),
+  ];
+}
+
 /* ---------- app no computador ---------- */
 function drawIcon(){
   const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
@@ -927,9 +1421,9 @@ async function initDesktop(){
     if (!d.install || (await d.install.state()) !== "available") return;
     const b = $("btnInstall"); b.hidden = false;
     b.onclick = () => d.install.request().then(r => {
-      if (r === "installed"){ b.hidden = true; toast("Instalando o app no seu computador…"); }
-      else if (r === "failed" || r === "unavailable") toast("Não foi possível instalar agora. Tente pelo menu do artifact: Instalar como app.");
-    }).catch(() => toast("Não foi possível instalar agora."));
+      if (r === "installed"){ b.hidden = true; toast(t("installingDesk")); }
+      else if (r === "failed" || r === "unavailable") toast(t("installFailDesk"));
+    }).catch(() => toast(t("installFail")));
   } catch {}
 }
 
@@ -940,7 +1434,7 @@ $("btnExport").onclick = () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
   a.download = "mural-estudos-backup-" + new Date().toISOString().slice(0,10) + ".json";
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  toast("Backup exportado");
+  toast(t("exported"));
 };
 $("btnImport").onclick = () => $("importFile").click();
 $("importFile").onchange = async e => {
@@ -952,8 +1446,8 @@ $("importFile").onchange = async e => {
     for (const [id,b] of Object.entries(boards)){ if (b && Array.isArray(b.notes) && typeof b.name === "string"){ state.boards.set(id, b); n++; } }
     if (!n) throw 0;
     lsSet(LOCAL_KEY, Object.fromEntries(state.boards)); onBoardsChanged(); render();
-    toast(n + (n === 1 ? " projeto importado" : " projetos importados"));
-  } catch { toast("Esse arquivo não é um backup do Mural de Estudos."); }
+    toast(tn("nImported", n));
+  } catch { toast(t("badBackup")); }
 };
 
 /* ---------- app instalável (PWA) e apoio ---------- */
@@ -974,12 +1468,14 @@ function initPWA(){
     b.onclick = async () => {
       if (!deferred) return; deferred.prompt();
       const r = await deferred.userChoice.catch(() => null); deferred = null; b.hidden = true;
-      if (r && r.outcome === "accepted") toast("Instalando o Mural de Estudos…");
+      if (r && r.outcome === "accepted") toast(t("installingApp"));
     };
   });
   window.addEventListener("appinstalled", () => { b.hidden = true; });
 }
 
+initLangSelect();
+applyLang();
 initPWA();
 initSupport();
 initDesktop();

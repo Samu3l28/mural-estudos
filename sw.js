@@ -1,6 +1,6 @@
 // Service worker do Mural de Estudos: guarda o app para abrir sem internet.
 // Ao mudar o index.html, aumente a versão abaixo para os usuários receberem a atualização.
-const VERSION = "mural-v2";
+const VERSION = "mural-v3";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png"];
 
 self.addEventListener("install", e => {
