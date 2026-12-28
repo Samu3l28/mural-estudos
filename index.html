@@ -6,7 +6,7 @@
 <title>Mural de Estudos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Cinzel:wght@600;700&family=Cormorant+SC:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <meta name="theme-color" content="#2b6b57">
 <meta name="description" content="Quadro de post-its para estudar: notas, listas e cartões de pergunta e resposta. Funciona offline e salva tudo no seu computador.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -281,11 +281,53 @@ html:root[data-tema="neon"] .toast{background:#110c22;color:#efeaff;border:1px s
 html:root[data-tema="neon"] .toast button{color:#22e6ff;filter:none}
 html:root[data-tema="neon"] .scrim,html:root[data-tema="neon"] .modal{background:rgba(5,3,12,.6)}
 html:root[data-tema="neon"] ::selection{background:rgba(176,77,255,.55);color:#fff}
+html:root[data-tema="cinzas"]{
+  --bg:#0a0b0d; --dot:#2b3035; --surface:#15181b; --surface-2:#20252a; --ink:#e2e2de; --muted:#8f969b; --line:#2b3035;
+  --accent:#f2924a; --accent-ink:#1c0d05; --danger:#e0654a; --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 26px rgba(0,0,0,.5);
+  --n-yellow:#cfc4a0; --n-pink:#c49c92; --n-green:#a3b0a0; --n-blue:#9fb1bd; --n-orange:#dd9a66; --n-lilac:#aaa3b4; --n-white:#d3d4d1;
+  --note-ink:#15171a; --note-muted:rgba(21,23,26,.68); --note-line:rgba(21,23,26,.17);
+  --f-ui:"EB Garamond",Georgia,"Times New Roman",serif; --f-head:"Cormorant SC",Georgia,serif; color-scheme:dark}
+html:root[data-tema="cinzas"] body{font-size:15.5px;font-variant-numeric:lining-nums}
+html:root[data-tema="cinzas"] .stage{background:radial-gradient(ellipse 62% 36% at 50% 108%,rgba(240,110,40,.36),rgba(190,60,20,.14) 48%,transparent 74%),radial-gradient(ellipse 80% 40% at 50% -10%,rgba(150,170,185,.14),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 40%,transparent 50%,rgba(0,0,0,.55)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.6 .9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .75 0 0 0 0 .8 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),#0a0b0d}
+html:root[data-tema="cinzas"] .canvas{background-color:transparent;background-image:radial-gradient(rgba(130,143,152,.22) 1.1px,transparent 1.3px)}
+html:root[data-tema="cinzas"] .top{background:linear-gradient(180deg,#181b1f,#0f1114);border-bottom:1px solid rgba(130,143,152,.4);box-shadow:0 4px 18px rgba(0,0,0,.45)}
+html:root[data-tema="cinzas"] .board-title{color:#e2e2de;font-weight:700;letter-spacing:.02em}
+html:root[data-tema="cinzas"] .ibtn.on{color:#f2924a;background:rgba(240,138,62,.12)}
+html:root[data-tema="cinzas"] .drawer{background:linear-gradient(180deg,#181b1f,#0f1114);border-right-color:rgba(130,143,152,.4)}
+html:root[data-tema="cinzas"] .drawer-head h2{color:#f2924a}
+html:root[data-tema="cinzas"] .brow.cur{background:rgba(240,138,62,.1);box-shadow:inset 3px 0 0 #f2924a}
+html:root[data-tema="cinzas"] .note{border-radius:0;box-shadow:0 1px 1px rgba(0,0,0,.3),0 10px 22px -6px rgba(0,0,0,.7),inset 0 2px 0 rgba(163,60,20,.55),inset 0 0 26px rgba(40,46,52,.2)}
+html:root[data-tema="cinzas"] .note.dragging{box-shadow:0 2px 4px rgba(0,0,0,.4),0 22px 36px -8px rgba(0,0,0,.75),0 0 0 1px #f2924a,0 0 24px rgba(240,138,62,.35)}
+html:root[data-tema="cinzas"] .note.hit{outline-color:#f2924a}
+html:root[data-tema="cinzas"] .note-title{font-size:17px;font-weight:700;color:#15171a}
+html:root[data-tema="cinzas"] .kind{font-family:var(--f-head);font-weight:700;letter-spacing:.06em}
+html:root[data-tema="cinzas"] .checks input{accent-color:#a33c14}
+html:root[data-tema="cinzas"] .progress i{background:#a33c14}
+html:root[data-tema="cinzas"] .fab{background:linear-gradient(180deg,#c9632c,#8c3515);color:#fff6ec;border:1px solid #f0a36c;border-radius:0;font-family:var(--f-head);font-weight:700;letter-spacing:.03em;box-shadow:0 0 18px rgba(236,120,48,.4),0 8px 20px rgba(0,0,0,.5)}
+html:root[data-tema="cinzas"] .btn{border-color:rgba(130,143,152,.4);background:#181b1f}
+html:root[data-tema="cinzas"] .btn:hover{background:#262b30}
+html:root[data-tema="cinzas"] .btn.pri{background:linear-gradient(180deg,#c9632c,#8c3515);border-color:#f0a36c;color:#fff6ec;font-family:var(--f-head);font-weight:700;letter-spacing:.02em}
+html:root[data-tema="cinzas"] .field{background:#0c0e10;border-color:#363c42}
+html:root[data-tema="cinzas"] .field:focus{border-color:#f2924a;box-shadow:0 0 0 1px rgba(240,138,62,.3)}
+html:root[data-tema="cinzas"] .addmenu,html:root[data-tema="cinzas"] .zoom{background:#15181b;border-color:rgba(130,143,152,.4)}
+html:root[data-tema="cinzas"] .sheet,html:root[data-tema="cinzas"] .welcome .card{position:relative;border:1px solid rgba(130,143,152,.45);border-radius:0;background:linear-gradient(180deg,#1a1d21,#111316);box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 0 0 4px rgba(130,143,152,.05)}
+html:root[data-tema="cinzas"] .sheet::before,html:root[data-tema="cinzas"] .welcome .card::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,#f2924a,transparent 60%);box-shadow:0 0 12px rgba(240,138,62,.5);pointer-events:none}
+html:root[data-tema="cinzas"] .welcome h1{color:#e2e2de;font-weight:700}
+html:root[data-tema="cinzas"] .seg button.on{background:#2a2420;color:#f2924a;box-shadow:inset 0 0 0 1px rgba(240,138,62,.4)}
+html:root[data-tema="cinzas"] .toast{background:#181b1f;color:#e2e2de;border:1px solid rgba(240,138,62,.45)}
+html:root[data-tema="cinzas"] .toast button{color:#f2924a;filter:none}
+html:root[data-tema="cinzas"] .scrim,html:root[data-tema="cinzas"] .modal{background:rgba(3,4,5,.62)}
+html:root[data-tema="cinzas"] ::selection{background:rgba(240,138,62,.5);color:#fff}
+.fagulhas{display:none}
+html:root[data-tema="cinzas"] .fagulhas{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fagulhas i{position:absolute;bottom:-8px;width:3px;height:3px;border-radius:50%;background:#ffb36b;box-shadow:0 0 8px 1px #f0702a;opacity:0;animation:fagulha 11s linear infinite}
+@keyframes fagulha{0%{opacity:0;transform:none}8%{opacity:.9}60%{opacity:.45}100%{opacity:0;transform:translate(var(--dx),-80vh) scale(.3)}}
+@media(prefers-reduced-motion:reduce){html:root[data-tema="cinzas"] .fagulhas{display:none}}
 .tema-btn{position:relative}
 .tema-btn select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0}
 .tema-btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 </style>
-<script>/* aplica o tema salvo antes de desenhar a página */try{var tm=localStorage.getItem("mural-estudos-tema");if(tm==="dourado"||tm==="neon")document.documentElement.dataset.tema=tm}catch(e){}</script>
+<script>/* aplica o tema salvo antes de desenhar a página */try{var tm=localStorage.getItem("mural-estudos-tema");if(tm==="dourado"||tm==="neon"||tm==="cinzas")document.documentElement.dataset.tema=tm}catch(e){}</script>
 </head>
 <body>
 
@@ -310,7 +352,7 @@ html:root[data-tema="neon"] ::selection{background:rgba(176,77,255,.55);color:#f
     <button class="btn sm pri" id="btnInstall" hidden data-i="install" data-i-title="installTitle" title="Instalar como app no computador">Instalar app</button>
     <label class="ibtn tema-btn" id="temaBox" data-i-title="theme" title="Tema">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.9 1.4-1.9-.3-1 .4-2.1 1.6-2.1H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.2" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></svg>
-      <select id="temaSelect" data-i-aria="theme" aria-label="Tema"><option value="padrao" data-i="themeDefault">Padrão</option><option value="dourado" data-i="themeGold">Dourado</option><option value="neon" data-i="themeNeon">Neon</option></select>
+      <select id="temaSelect" data-i-aria="theme" aria-label="Tema"><option value="padrao" data-i="themeDefault">Padrão</option><option value="dourado" data-i="themeGold">Dourado</option><option value="neon" data-i="themeNeon">Neon</option><option value="cinzas" data-i="themeAsh">Cinzas</option></select>
     </label>
     <label class="ibtn lang" id="langBox" data-i-title="language" title="Idioma">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -323,6 +365,7 @@ html:root[data-tema="neon"] ::selection{background:rgba(176,77,255,.55);color:#f
   </header>
 
   <main class="stage" id="stage">
+    <div class="fagulhas" id="fagulhas" aria-hidden="true"></div>
     <div class="scroller" id="scroller">
       <div class="spacer" id="spacer"><div class="canvas" id="canvas"></div></div>
     </div>
@@ -413,7 +456,7 @@ pt: { _name:"Português",
   projects:"Projetos", openProjects:"Abrir projetos", renameProject:"Renomear projeto", loading:"Carregando…",
   searchPh:"Buscar no quadro ou #etiqueta", search:"Buscar", support:"Apoiar ☕", supportTitle:"Apoie o Mural de Estudos",
   install:"Instalar app", installTitle:"Instalar como app no computador", arrange:"Organizar post-its", arrangeTitle:"Organizar post-its em colunas",
-  language:"Idioma", theme:"Tema", themeDefault:"Padrão", themeGold:"Dourado", themeNeon:"Neon", emptyTitle:"Quadro vazio", emptyText:"Toque em “Post-it” para anotar algo.", emptyText2:"No computador, dê dois cliques no quadro.",
+  language:"Idioma", theme:"Tema", themeDefault:"Padrão", themeGold:"Dourado", themeNeon:"Neon", themeAsh:"Cinzas", emptyTitle:"Quadro vazio", emptyText:"Toque em “Post-it” para anotar algo.", emptyText2:"No computador, dê dois cliques no quadro.",
   welcomeTitle:"Crie seu primeiro projeto", welcomeText:"Cada projeto é um quadro próprio. Você pode ter um para a CNH agora e outro para SQL depois.",
   welcomePh:"Nome do projeto, ex.: SQL", create:"Criar", sampleBtn:"Começar com um quadro da CNH de exemplo",
   zoomOut:"Diminuir zoom", zoomIn:"Aumentar zoom", zoomReset:"Voltar para 100%",
@@ -443,7 +486,7 @@ en: { _name:"English",
   projects:"Projects", openProjects:"Open projects", renameProject:"Rename project", loading:"Loading…",
   searchPh:"Search the board or #tag", search:"Search", support:"Support ☕", supportTitle:"Support Study Board",
   install:"Install app", installTitle:"Install as an app on your computer", arrange:"Arrange post-its", arrangeTitle:"Arrange post-its in columns",
-  language:"Language", theme:"Theme", themeDefault:"Default", themeGold:"Gold", themeNeon:"Neon", emptyTitle:"Empty board", emptyText:"Tap “Post-it” to write something down.", emptyText2:"On a computer, double-click the board.",
+  language:"Language", theme:"Theme", themeDefault:"Default", themeGold:"Gold", themeNeon:"Neon", themeAsh:"Ashes", emptyTitle:"Empty board", emptyText:"Tap “Post-it” to write something down.", emptyText2:"On a computer, double-click the board.",
   welcomeTitle:"Create your first project", welcomeText:"Each project is its own board. You could have one for English now and another for math later.",
   welcomePh:"Project name, e.g. Math", create:"Create", sampleBtn:"Start with an example board",
   zoomOut:"Zoom out", zoomIn:"Zoom in", zoomReset:"Back to 100%",
@@ -478,7 +521,7 @@ es: { _name:"Español",
   projects:"Proyectos", openProjects:"Abrir proyectos", renameProject:"Cambiar nombre del proyecto", loading:"Cargando…",
   searchPh:"Buscar en el tablero o #etiqueta", search:"Buscar", support:"Apoyar ☕", supportTitle:"Apoya el Mural de Estudio",
   install:"Instalar app", installTitle:"Instalar como app en el ordenador", arrange:"Organizar post-its", arrangeTitle:"Organizar post-its en columnas",
-  language:"Idioma", theme:"Tema", themeDefault:"Predeterminado", themeGold:"Dorado", themeNeon:"Neón", emptyTitle:"Tablero vacío", emptyText:"Toca “Post-it” para anotar algo.", emptyText2:"En el ordenador, haz doble clic en el tablero.",
+  language:"Idioma", theme:"Tema", themeDefault:"Predeterminado", themeGold:"Dorado", themeNeon:"Neón", themeAsh:"Cenizas", emptyTitle:"Tablero vacío", emptyText:"Toca “Post-it” para anotar algo.", emptyText2:"En el ordenador, haz doble clic en el tablero.",
   welcomeTitle:"Crea tu primer proyecto", welcomeText:"Cada proyecto es un tablero propio. Puedes tener uno para inglés ahora y otro para matemáticas después.",
   welcomePh:"Nombre del proyecto, ej.: Matemáticas", create:"Crear", sampleBtn:"Empezar con un tablero de ejemplo",
   zoomOut:"Alejar", zoomIn:"Acercar", zoomReset:"Volver al 100%",
@@ -513,7 +556,7 @@ fr: { _name:"Français",
   projects:"Projets", openProjects:"Ouvrir les projets", renameProject:"Renommer le projet", loading:"Chargement…",
   searchPh:"Rechercher ou #étiquette", search:"Rechercher", support:"Soutenir ☕", supportTitle:"Soutenir le Tableau d'Études",
   install:"Installer l'app", installTitle:"Installer comme application sur l'ordinateur", arrange:"Ranger les post-it", arrangeTitle:"Ranger les post-it en colonnes",
-  language:"Langue", theme:"Thème", themeDefault:"Par défaut", themeGold:"Doré", themeNeon:"Néon", emptyTitle:"Tableau vide", emptyText:"Touchez « Post-it » pour noter quelque chose.", emptyText2:"Sur ordinateur, double-cliquez sur le tableau.",
+  language:"Langue", theme:"Thème", themeDefault:"Par défaut", themeGold:"Doré", themeNeon:"Néon", themeAsh:"Cendres", emptyTitle:"Tableau vide", emptyText:"Touchez « Post-it » pour noter quelque chose.", emptyText2:"Sur ordinateur, double-cliquez sur le tableau.",
   welcomeTitle:"Créez votre premier projet", welcomeText:"Chaque projet a son propre tableau. Vous pouvez en avoir un pour l'anglais maintenant et un autre pour les maths plus tard.",
   welcomePh:"Nom du projet, ex. : Maths", create:"Créer", sampleBtn:"Commencer avec un tableau d'exemple",
   zoomOut:"Dézoomer", zoomIn:"Zoomer", zoomReset:"Revenir à 100 %",
@@ -548,7 +591,7 @@ de: { _name:"Deutsch",
   projects:"Projekte", openProjects:"Projekte öffnen", renameProject:"Projekt umbenennen", loading:"Wird geladen…",
   searchPh:"Wand durchsuchen oder #Schlagwort", search:"Suchen", support:"Unterstützen ☕", supportTitle:"Lernwand unterstützen",
   install:"App installieren", installTitle:"Als App auf dem Computer installieren", arrange:"Notizen anordnen", arrangeTitle:"Notizen in Spalten anordnen",
-  language:"Sprache", theme:"Design", themeDefault:"Standard", themeGold:"Gold", themeNeon:"Neon", emptyTitle:"Leere Wand", emptyText:"Tippe auf „Post-it“, um etwas zu notieren.", emptyText2:"Am Computer: Doppelklick auf die Wand.",
+  language:"Sprache", theme:"Design", themeDefault:"Standard", themeGold:"Gold", themeNeon:"Neon", themeAsh:"Asche", emptyTitle:"Leere Wand", emptyText:"Tippe auf „Post-it“, um etwas zu notieren.", emptyText2:"Am Computer: Doppelklick auf die Wand.",
   welcomeTitle:"Erstelle dein erstes Projekt", welcomeText:"Jedes Projekt ist eine eigene Wand. Du kannst eine für Englisch haben und später eine für Mathe.",
   welcomePh:"Projektname, z. B. Mathe", create:"Erstellen", sampleBtn:"Mit einer Beispielwand starten",
   zoomOut:"Verkleinern", zoomIn:"Vergrößern", zoomReset:"Zurück auf 100 %",
@@ -583,7 +626,7 @@ it: { _name:"Italiano",
   projects:"Progetti", openProjects:"Apri progetti", renameProject:"Rinomina progetto", loading:"Caricamento…",
   searchPh:"Cerca nella bacheca o #etichetta", search:"Cerca", support:"Sostieni ☕", supportTitle:"Sostieni la Bacheca di Studio",
   install:"Installa app", installTitle:"Installa come app sul computer", arrange:"Ordina i post-it", arrangeTitle:"Ordina i post-it in colonne",
-  language:"Lingua", theme:"Tema", themeDefault:"Predefinito", themeGold:"Dorato", themeNeon:"Neon", emptyTitle:"Bacheca vuota", emptyText:"Tocca “Post-it” per annotare qualcosa.", emptyText2:"Sul computer, fai doppio clic sulla bacheca.",
+  language:"Lingua", theme:"Tema", themeDefault:"Predefinito", themeGold:"Dorato", themeNeon:"Neon", themeAsh:"Ceneri", emptyTitle:"Bacheca vuota", emptyText:"Tocca “Post-it” per annotare qualcosa.", emptyText2:"Sul computer, fai doppio clic sulla bacheca.",
   welcomeTitle:"Crea il tuo primo progetto", welcomeText:"Ogni progetto è una bacheca a sé. Puoi averne una per l'inglese adesso e un'altra per la matematica dopo.",
   welcomePh:"Nome del progetto, es.: Matematica", create:"Crea", sampleBtn:"Inizia con una bacheca di esempio",
   zoomOut:"Riduci", zoomIn:"Ingrandisci", zoomReset:"Torna al 100%",
@@ -618,7 +661,7 @@ ar: { _name:"العربية", _dir:"rtl",
   projects:"المشاريع", openProjects:"فتح المشاريع", renameProject:"إعادة تسمية المشروع", loading:"جارٍ التحميل…",
   searchPh:"ابحث في اللوحة أو #وسم", search:"بحث", support:"ادعمنا ☕", supportTitle:"ادعم لوحة الدراسة",
   install:"تثبيت التطبيق", installTitle:"تثبيت كتطبيق على الحاسوب", arrange:"ترتيب الملصقات", arrangeTitle:"ترتيب الملصقات في أعمدة",
-  language:"اللغة", theme:"السمة", themeDefault:"افتراضي", themeGold:"ذهبي", themeNeon:"نيون", emptyTitle:"اللوحة فارغة", emptyText:"اضغط على «ملصق» لتدوين شيء ما.", emptyText2:"على الحاسوب، انقر نقرًا مزدوجًا على اللوحة.",
+  language:"اللغة", theme:"السمة", themeDefault:"افتراضي", themeGold:"ذهبي", themeNeon:"نيون", themeAsh:"رماد", emptyTitle:"اللوحة فارغة", emptyText:"اضغط على «ملصق» لتدوين شيء ما.", emptyText2:"على الحاسوب، انقر نقرًا مزدوجًا على اللوحة.",
   welcomeTitle:"أنشئ مشروعك الأول", welcomeText:"لكل مشروع لوحته الخاصة. يمكنك إنشاء لوحة للغة الإنجليزية الآن وأخرى للرياضيات لاحقًا.",
   welcomePh:"اسم المشروع، مثل: الرياضيات", create:"إنشاء", sampleBtn:"ابدأ بلوحة تجريبية",
   zoomOut:"تصغير", zoomIn:"تكبير", zoomReset:"العودة إلى 100%",
@@ -657,7 +700,7 @@ ru: { _name:"Русский",
   projects:"Проекты", openProjects:"Открыть проекты", renameProject:"Переименовать проект", loading:"Загрузка…",
   searchPh:"Поиск по доске или #метка", search:"Поиск", support:"Поддержать ☕", supportTitle:"Поддержать Учебную доску",
   install:"Установить", installTitle:"Установить как приложение на компьютер", arrange:"Упорядочить стикеры", arrangeTitle:"Разложить стикеры по столбцам",
-  language:"Язык", theme:"Тема", themeDefault:"Стандартная", themeGold:"Золотая", themeNeon:"Неон", emptyTitle:"Доска пуста", emptyText:"Нажмите «Стикер», чтобы что-нибудь записать.", emptyText2:"На компьютере дважды щёлкните по доске.",
+  language:"Язык", theme:"Тема", themeDefault:"Стандартная", themeGold:"Золотая", themeNeon:"Неон", themeAsh:"Пепел", emptyTitle:"Доска пуста", emptyText:"Нажмите «Стикер», чтобы что-нибудь записать.", emptyText2:"На компьютере дважды щёлкните по доске.",
   welcomeTitle:"Создайте первый проект", welcomeText:"У каждого проекта своя доска. Например, одна для английского сейчас, а другая для математики потом.",
   welcomePh:"Название проекта, напр.: Математика", create:"Создать", sampleBtn:"Начать с примера доски",
   zoomOut:"Уменьшить", zoomIn:"Увеличить", zoomReset:"Вернуть 100%",
@@ -693,7 +736,7 @@ tr: { _name:"Türkçe",
   projects:"Projeler", openProjects:"Projeleri aç", renameProject:"Projeyi yeniden adlandır", loading:"Yükleniyor…",
   searchPh:"Panoda ara veya #etiket", search:"Ara", support:"Destekle ☕", supportTitle:"Çalışma Panosu'nu destekle",
   install:"Uygulamayı yükle", installTitle:"Bilgisayara uygulama olarak yükle", arrange:"Notları düzenle", arrangeTitle:"Notları sütunlara diz",
-  language:"Dil", theme:"Tema", themeDefault:"Varsayılan", themeGold:"Altın", themeNeon:"Neon", emptyTitle:"Pano boş", emptyText:"Bir şey yazmak için “Not” düğmesine dokun.", emptyText2:"Bilgisayarda panoya çift tıkla.",
+  language:"Dil", theme:"Tema", themeDefault:"Varsayılan", themeGold:"Altın", themeNeon:"Neon", themeAsh:"Kül", emptyTitle:"Pano boş", emptyText:"Bir şey yazmak için “Not” düğmesine dokun.", emptyText2:"Bilgisayarda panoya çift tıkla.",
   welcomeTitle:"İlk projeni oluştur", welcomeText:"Her projenin kendi panosu var. Şimdi İngilizce için bir tane, sonra matematik için başka bir tane açabilirsin.",
   welcomePh:"Proje adı, örn.: Matematik", create:"Oluştur", sampleBtn:"Örnek bir panoyla başla",
   zoomOut:"Uzaklaştır", zoomIn:"Yakınlaştır", zoomReset:"%100'e dön",
@@ -728,7 +771,7 @@ hi: { _name:"हिन्दी",
   projects:"प्रोजेक्ट", openProjects:"प्रोजेक्ट खोलें", renameProject:"प्रोजेक्ट का नाम बदलें", loading:"लोड हो रहा है…",
   searchPh:"बोर्ड में खोजें या #टैग", search:"खोजें", support:"सहयोग करें ☕", supportTitle:"स्टडी बोर्ड का सहयोग करें",
   install:"ऐप इंस्टॉल करें", installTitle:"कंप्यूटर पर ऐप की तरह इंस्टॉल करें", arrange:"नोट्स व्यवस्थित करें", arrangeTitle:"नोट्स को कॉलम में लगाएँ",
-  language:"भाषा", theme:"थीम", themeDefault:"डिफ़ॉल्ट", themeGold:"सुनहरा", themeNeon:"नियॉन", emptyTitle:"बोर्ड खाली है", emptyText:"कुछ लिखने के लिए “नोट” पर टैप करें।", emptyText2:"कंप्यूटर पर, बोर्ड पर डबल-क्लिक करें।",
+  language:"भाषा", theme:"थीम", themeDefault:"डिफ़ॉल्ट", themeGold:"सुनहरा", themeNeon:"नियॉन", themeAsh:"राख", emptyTitle:"बोर्ड खाली है", emptyText:"कुछ लिखने के लिए “नोट” पर टैप करें।", emptyText2:"कंप्यूटर पर, बोर्ड पर डबल-क्लिक करें।",
   welcomeTitle:"अपना पहला प्रोजेक्ट बनाएँ", welcomeText:"हर प्रोजेक्ट का अपना बोर्ड होता है। अभी अंग्रेज़ी के लिए एक और बाद में गणित के लिए दूसरा बना सकते हैं।",
   welcomePh:"प्रोजेक्ट का नाम, जैसे: गणित", create:"बनाएँ", sampleBtn:"एक उदाहरण बोर्ड से शुरू करें",
   zoomOut:"छोटा करें", zoomIn:"बड़ा करें", zoomReset:"100% पर लौटें",
@@ -763,7 +806,7 @@ zh: { _name:"中文",
   projects:"项目", openProjects:"打开项目", renameProject:"重命名项目", loading:"加载中…",
   searchPh:"搜索或 #标签", search:"搜索", support:"支持 ☕", supportTitle:"支持学习墙",
   install:"安装应用", installTitle:"作为应用安装到电脑", arrange:"整理便利贴", arrangeTitle:"按列整理便利贴",
-  language:"语言", theme:"主题", themeDefault:"默认", themeGold:"金色", themeNeon:"霓虹", emptyTitle:"墙上还没有内容", emptyText:"点“便利贴”记点东西。", emptyText2:"在电脑上，双击墙面即可。",
+  language:"语言", theme:"主题", themeDefault:"默认", themeGold:"金色", themeNeon:"霓虹", themeAsh:"灰烬", emptyTitle:"墙上还没有内容", emptyText:"点“便利贴”记点东西。", emptyText2:"在电脑上，双击墙面即可。",
   welcomeTitle:"创建你的第一个项目", welcomeText:"每个项目都有自己的墙。比如现在建一个学英语，以后再建一个学数学。",
   welcomePh:"项目名称，例如：数学", create:"创建", sampleBtn:"从示例墙开始",
   zoomOut:"缩小", zoomIn:"放大", zoomReset:"恢复 100%",
@@ -798,7 +841,7 @@ ja: { _name:"日本語",
   projects:"プロジェクト", openProjects:"プロジェクトを開く", renameProject:"プロジェクト名を変更", loading:"読み込み中…",
   searchPh:"ボード内を検索 または #タグ", search:"検索", support:"応援する ☕", supportTitle:"学習ボードを応援する",
   install:"アプリをインストール", installTitle:"パソコンにアプリとしてインストール", arrange:"付箋を整理", arrangeTitle:"付箋を列に並べる",
-  language:"言語", theme:"テーマ", themeDefault:"標準", themeGold:"ゴールド", themeNeon:"ネオン", emptyTitle:"ボードは空です", emptyText:"「付箋」をタップしてメモしましょう。", emptyText2:"パソコンではボードをダブルクリック。",
+  language:"言語", theme:"テーマ", themeDefault:"標準", themeGold:"ゴールド", themeNeon:"ネオン", themeAsh:"灰", emptyTitle:"ボードは空です", emptyText:"「付箋」をタップしてメモしましょう。", emptyText2:"パソコンではボードをダブルクリック。",
   welcomeTitle:"最初のプロジェクトを作成", welcomeText:"プロジェクトごとに専用のボードがあります。今は英語用、あとで数学用、のように使えます。",
   welcomePh:"プロジェクト名（例：数学）", create:"作成", sampleBtn:"サンプルのボードで始める",
   zoomOut:"縮小", zoomIn:"拡大", zoomReset:"100%に戻す",
@@ -876,15 +919,16 @@ function initLangSelect(){
     if (!$("modal").hidden && edNote()){ $("sheetTitle").textContent = t(state.editingIsNew ? "newNote" : "editNote"); $("edDelete").textContent = t("del"); renderSwatches(); renderItems(); }
   };
 }
-/* ---------- tema visual: padrão (verde, segue claro/escuro do sistema), dourado ou neon ---------- */
-const TEMA_KEY = "mural-estudos-tema", TEMA_COR = { dourado:"#0c0a07", neon:"#0a0716" };
+/* ---------- tema visual: padrão (verde, segue claro/escuro do sistema), dourado, neon ou cinzas ---------- */
+const TEMA_KEY = "mural-estudos-tema", TEMA_COR = { dourado:"#0c0a07", neon:"#0a0716", cinzas:"#0a0b0d" };
 function aplicarTema(tm){
   const root = document.documentElement;
-  if (tm === "dourado" || tm === "neon") root.dataset.tema = tm; else { delete root.dataset.tema; tm = "padrao"; }
+  if (Object.hasOwn(TEMA_COR, tm)) root.dataset.tema = tm; else { delete root.dataset.tema; tm = "padrao"; }
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", TEMA_COR[tm] || "#2b6b57");
   const sel = document.getElementById("temaSelect"); if (sel) sel.value = tm;
 }
 function initTema(){
+  $("fagulhas").innerHTML = Array.from({ length:16 }, (_, i) => `<i style="left:${(i*37+9)%100}%;--dx:${(i*53)%140-70}px;animation-delay:-${(i*2.3)%11}s;animation-duration:${9+(i*1.7)%7}s"></i>`).join("");
   let tm = "padrao"; try { tm = localStorage.getItem(TEMA_KEY) || "padrao"; } catch {}
   aplicarTema(tm);
   $("temaSelect").onchange = e => { aplicarTema(e.target.value); try { localStorage.setItem(TEMA_KEY, e.target.value); } catch {} };
