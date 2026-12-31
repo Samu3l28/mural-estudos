@@ -1,6 +1,6 @@
 // Service worker do Mural de Estudos: guarda o app para abrir sem internet.
 // Ao mudar o index.html, aumente a versão abaixo para os usuários receberem a atualização.
-const VERSION = "mural-v4";
+const VERSION = "mural-v5";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png"];
 
 self.addEventListener("install", e => {
@@ -12,6 +12,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request; if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // A política de privacidade vem sempre da rede e não entra no cache do Mural.
+  if (/\/privacidade(\.html)?$/.test(url.pathname)) return;
   // Página: tenta a rede primeiro (pega atualizações), cai para o cache sem internet.
   if (req.mode === "navigate"){
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put("index.html", copy)); return r; })
