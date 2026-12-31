@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mural de Estudos</string>
+    <string name="title_activity_main">Mural de Estudos</string>
+    <string name="package_name">app.muralestudos</string>
+    <string name="custom_url_scheme">app.muralestudos</string>
+</resources>
