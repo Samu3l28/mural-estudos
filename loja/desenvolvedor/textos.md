@@ -9,13 +9,13 @@ Samuel Ribeiro
 **Texto promocional, português** (até 140 caracteres)
 
 ```
-Aplicativos simples para estudar melhor e organizar o dia a dia, criados no Brasil por Samuel Ribeiro.
+Aplicativos práticos para estudos, cálculos técnicos, manutenção do PC e documentos. Criados no Brasil por Samuel Ribeiro.
 ```
 
 **Texto promocional, inglês** (até 140 caracteres)
 
 ```
-Simple apps to help you study better and organize your day, made in Brazil by Samuel Ribeiro.
+Practical apps for studying, technical calculations, PC maintenance and documents. Made in Brazil by Samuel Ribeiro.
 ```
 
 **Site**
@@ -24,7 +24,7 @@ Simple apps to help you study better and organize your day, made in Brazil by Sa
 https://samuel-ribeiro-portfolio-five.vercel.app
 ```
 
-**App em destaque:** Mural de Estudos, depois de publicado.
+**App em destaque:** o app que você quiser promover no momento. Pode ser trocado quando quiser.
 
 | Campo | Arquivo |
 |---|---|
